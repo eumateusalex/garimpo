@@ -274,13 +274,13 @@ describe('diário', () => {
 
   it('só a consulta e a falha entram: a linha com tipo lugar, site ou perfil não se grava e não conclui nada', async () => {
     await comPasta(async (pasta) => {
-      const antigos = ['lugar', 'site', 'perfil']
-      const antiga = (/** @type {string} */ tipo) => JSON.stringify({ t: 'x', execId: 'e', tipo, chave: 'k-1', estado: 'lido' })
-      await writeFile(join(pasta, 'diario.jsonl'), antigos.map(antiga).join('\n') + '\n')
+      const recusados = ['lugar', 'site', 'perfil']
+      const linhaDoTipo = (/** @type {string} */ tipo) => JSON.stringify({ t: 'x', execId: 'e', tipo, chave: 'k-1', estado: 'lido' })
+      await writeFile(join(pasta, 'diario.jsonl'), recusados.map(linhaDoTipo).join('\n') + '\n')
       const diario = await abrirDiario(pasta, { execId: 'exec-1', agora: relogio().agora })
-      assert.deepEqual(antigos.map((tipo) => diario.concluido(tipo, 'k-1')), [false, false, false])
+      assert.deepEqual(recusados.map((tipo) => diario.concluido(tipo, 'k-1')), [false, false, false])
       assert.equal(diario.linhasIgnoradas, 3)
-      for (const tipo of antigos) {
+      for (const tipo of recusados) {
         await assert.rejects(diario.registrar({ tipo: /** @type {any} */ (tipo), chave: 'k-2', estado: 'lido' }), erroGarimpo('ENTRADA_INVALIDA'), tipo)
       }
     })
