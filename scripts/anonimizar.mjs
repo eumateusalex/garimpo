@@ -4,13 +4,12 @@
 //
 // Duas garantias, as que o Git precisa: nenhum valor de entrada sobra na saída
 // (o que sai nunca é igual a algo que entrou, mesmo quando a entrada já usava
-// valores inventados), fora três coisas que ficam de propósito: o que se passa no
-// `--manter`, o host das plataformas públicas (HOSTS_PUBLICOS) e o pedaço de caminho
-// que é da estrutura do link (ESTRUTURAIS); e telefone e @ saem da lista única de
-// inventados. A troca
-// é determinística: a mesma entrada com a mesma semente dá a mesma saída, e o
-// mesmo valor vira sempre o mesmo, para as ligações dentro da resposta (o mesmo
-// @ no texto e no link) continuarem valendo.
+// valores inventados), fora três coisas que ficam de propósito: o que se passa
+// no `--manter`, o host das plataformas públicas (HOSTS_PUBLICOS) e o pedaço de
+// caminho que é da estrutura do link (ESTRUTURAIS); e telefone e @ saem da lista
+// única de inventados. A troca é determinística: a mesma entrada com a mesma
+// semente dá a mesma saída, e o mesmo valor vira sempre o mesmo, para as ligações
+// dentro da resposta (o mesmo @ no texto e no link) continuarem valendo.
 //
 // Aceita JSON puro (o Instagram) e a resposta da busca do mapa, que vem com o
 // prefixo `)]}'` antes do JSON; o prefixo volta na saída.
@@ -400,7 +399,7 @@ function criarTrocador ({ semente, manter, proibidos }) {
  *   `manter`: valores exatos que ficam (marcadores estruturais, enumerações)
  * @returns {{ saida: any, textos: number, numeros: number }}
  */
-export function anonimizarContando (entrada, { semente = 'garimpo', manter = [] } = {}) {
+function anonimizarContando (entrada, { semente = 'garimpo', manter = [] } = {}) {
   const guardar = new Set(manter)
   /** @type {Proibidos} */
   const proibidos = { telefones: new Set(), arrobas: new Set(), hosts: new Set(), textos: new Set(), numeros: new Set() }
@@ -468,7 +467,7 @@ function lerArgumentos (argumentos) {
  * @param {string[]} argumentos
  * @returns {Promise<number>}
  */
-export async function principal (argumentos) {
+async function principal (argumentos) {
   const lidos = lerArgumentos(argumentos)
   if (!lidos) {
     process.stderr.write(`${USO}\n`)
