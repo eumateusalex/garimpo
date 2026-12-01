@@ -103,7 +103,6 @@ export function criarRitmo ({
       base: hosts[host]?.intervaloMs ?? intervaloMs,
       semaforo: criarSemaforo(hosts[host]?.concorrencia ?? concorrenciaPorHost),
       proximo: 0,
-      ultimoInicio: 0,
       variacao: 1,
       fator: 1,
       sucessos: 0
@@ -157,7 +156,6 @@ export function criarRitmo ({
       let devolverGlobal = () => {}
       try {
         const inicio = Math.max(relogio.agora(), estado.proximo)
-        estado.ultimoInicio = inicio
         estado.variacao = 1 + (2 * sorteio() - 1) * VARIACAO
         estado.proximo = inicio + intervaloComVariacao(estado)
         const espera = inicio - relogio.agora()
