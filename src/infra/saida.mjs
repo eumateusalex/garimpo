@@ -136,6 +136,22 @@ async function lerOuVazio (arquivo) {
 }
 
 /**
+ * Os registros de um texto com um JSON por linha, na ordem do arquivo.
+ * @param {string} texto
+ * @returns {Generator<any>}
+ */
+function * registrosDoTexto (texto) {
+  for (const linha of texto.split('\n')) {
+    if (linha === '') continue
+    try {
+      yield JSON.parse(linha)
+    } catch {
+      // silêncio declarado: linha cortada por uma queda, e o que ela guardava volta na próxima leitura
+    }
+  }
+}
+
+/**
  * Se o arquivo existe e não acaba em quebra de linha. Lê só o último byte: o arquivo
  * cresce a execução inteira e relê-lo a cada anexo seria quadrático.
  * @param {string} arquivo
@@ -191,17 +207,7 @@ export async function anexarLugares (pasta, negocios) {
  */
 export async function lerLugares (pasta) {
   const texto = await lerOuVazio(join(pasta, 'lugares.jsonl'))
-  /** @type {import('../compartilhado/tipos.mjs').Negocio[]} */
-  const lugares = []
-  for (const linha of texto.split('\n')) {
-    if (linha === '') continue
-    try {
-      lugares.push(JSON.parse(linha))
-    } catch {
-      // linha cortada por uma queda: o lugar volta na próxima leitura do mapa
-    }
-  }
-  return lugares
+  return [...registrosDoTexto(texto)]
 }
 
 /**
@@ -228,15 +234,9 @@ export async function lerSites (pasta) {
   const texto = await lerOuVazio(join(pasta, 'sites.jsonl'))
   /** @type {Map<string, import('../compartilhado/tipos.mjs').SiteLido>} */
   const sites = new Map()
-  for (const linha of texto.split('\n')) {
-    if (linha === '') continue
-    try {
-      const lido = JSON.parse(linha)
-      const site = lido?.site
-      if (typeof lido?.host === 'string' && typeof site === 'object' && site !== null && LISTAS_DO_SITE.every((c) => Array.isArray(site[c]))) sites.set(lido.host, site)
-    } catch {
-      // linha cortada por uma queda: o site volta na próxima leitura
-    }
+  for (const lido of registrosDoTexto(texto)) {
+    const site = lido?.site
+    if (typeof lido?.host === 'string' && typeof site === 'object' && site !== null && LISTAS_DO_SITE.every((c) => Array.isArray(site[c]))) sites.set(lido.host, site)
   }
   return sites
 }
@@ -262,12 +262,8 @@ export async function lerPerfis (pasta) {
   const texto = await lerOuVazio(join(pasta, 'perfis.jsonl'))
   /** @type {Map<string, import('../compartilhado/tipos.mjs').PerfilLido>} */
   const perfis = new Map()
-  for (const linha of texto.split('\n')) {
-    if (linha === '') continue
-    try {
-      const lido = JSON.parse(linha)
-      if (typeof lido?.arroba === 'string' && typeof lido?.perfil === 'object' && lido.perfil !== null) perfis.set(lido.arroba, lido.perfil)
-    } catch { /* silêncio declarado: linha cortada por uma queda, e o perfil volta na próxima leitura */ }
+  for (const lido of registrosDoTexto(texto)) {
+    if (typeof lido?.arroba === 'string' && typeof lido?.perfil === 'object' && lido.perfil !== null) perfis.set(lido.arroba, lido.perfil)
   }
   return perfis
 }
