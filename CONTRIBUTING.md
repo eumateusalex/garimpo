@@ -64,6 +64,9 @@ A [arquitetura](docs/arquitetura.md) explica cada parte, e os
 - **Documentação em dia.** Mudou uma opção, um campo da saída ou um código de
   saída, o README muda junto. Decisão de arquitetura nova ganha um registro em
   `docs/adr/`.
+- **A marca se gera.** O CSS e os SVGs de `marca/` saem de `marca/tokens.json`
+  e `marca/desenho.json`: mudou um dos dois, rode `node scripts/marca.mjs`. O
+  teste reprova o arquivo gerado que ficou para trás.
 
 ## Criar uma fixtura
 
