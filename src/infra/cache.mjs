@@ -78,7 +78,7 @@ export function criarCache ({ pasta, agora, prazos = {}, ligado = true }) {
         await rename(provisorio, destino)
         return true
       } catch {
-        await rm(provisorio, { force: true }).catch(() => {})
+        await rm(provisorio, { force: true }).catch(() => { /* silêncio declarado: sem o provisório gravado, não há o que limpar, e o cache só deixa de guardar esta resposta */ })
         return false
       }
     }

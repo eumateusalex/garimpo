@@ -103,7 +103,7 @@ export function anotar (pasta, pedido, agora = new Date()) {
     await gravarInteiro(pasta, ARQUIVO, `${JSON.stringify({ versao: 1, negocios: Object.fromEntries(mapa) }, null, 2)}\n`)
     return vazia ? null : nova
   })
-  // a fila segue mesmo quando uma gravação falha; quem pediu recebe o erro dela
+  // silêncio declarado: a fila segue mesmo quando uma gravação falha; quem pediu recebe o erro dela
   const segue = vez.catch(() => {})
   filas.set(pasta, segue)
   segue.then(() => { if (filas.get(pasta) === segue) filas.delete(pasta) })
