@@ -1,6 +1,7 @@
 # 0013 · A identidade mora em `marca/`, com os tokens como fonte única
 
-- **Estado:** aceita, 25/11/2026; a cor e o tipo foram substituídos pela [0016](0016-chao-e-cartao-verde-do-achado.md)
+- **Estado:** aceita, 25/11/2026; a cor foi substituída pela [0015](0015-um-acento-lapis.md),
+  que a [0016](0016-chao-e-cartao-verde-do-achado.md) substituiu inteira, e o tipo pela 0016
 - **Onde mora:** `marca/tokens.json`, `marca/desenho.json`, `scripts/marca.mjs` e `testes/marca/marca.test.mjs`
 
 ## Contexto
@@ -16,7 +17,7 @@ mudança.
   claro e do escuro), o tipo, a escala de espaço, o raio, o movimento e a sombra.
   `marca/desenho.json` guarda a geometria do símbolo e o nome em curva.
 - **O resto é gerado.** `node scripts/marca.mjs` escreve `marca/marca.css`, o
-  `simbolo.svg`, o `logo.svg` e o `icone.svg`. O teste reprova o arquivo gerado
+  `simbolo.svg`, o `logo.svg`, o `icone.svg` e o `icone-pequeno.svg`. O teste reprova o arquivo gerado
   que não bate com os tokens e cada par de texto e fundo abaixo do contraste
   mínimo (4,5:1 para texto; 3:1 para borda de controle, foco e o ponto do achado).
 - **A identidade:** preto e branco puros e cinzas neutros. O único acento é o

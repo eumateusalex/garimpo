@@ -3,7 +3,7 @@
 - **Estado:** aceita, 01/12/2026
 - **Substitui:** da [0016](0016-chao-e-cartao-verde-do-achado.md), a superfície
   (o chão com grão, os cartões brancos e a ficha escura do número)
-- **Onde mora:** `src/app/tela/pagina/tela.css` e `resultado.css`
+- **Onde mora:** `src/app/tela/pagina/tela.css` e `src/app/tela/pagina/resultado.css`
 
 ## Contexto
 

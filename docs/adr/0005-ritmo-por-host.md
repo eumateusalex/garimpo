@@ -1,6 +1,7 @@
 # 0005 · Ritmo por host, com intervalo mínimo e variação aleatória
 
-- **Estado:** aceita, 08/11/2026
+- **Estado:** aceita, 08/11/2026; a frase do `Retry-After` foi substituída pela
+  [0010](0010-espera-com-teto.md)
 - **Onde mora:** `src/infra/http/ritmo.mjs`, `src/infra/http/cliente.mjs` e `src/app/motor-opcoes.mjs`
 
 ## Contexto

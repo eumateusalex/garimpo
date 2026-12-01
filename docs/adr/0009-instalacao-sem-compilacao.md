@@ -18,7 +18,8 @@ tipos em JSDoc, conferidos pelo TypeScript só no desenvolvimento
 npm install github:eumateusalex/garimpo#vX.Y.Z
 ```
 
-O pacote leva só `src/`, `docs/`, o README e a licença. Um teste empacota o
+O pacote leva só `src/`, `marca/`, `docs/` (sem `docs/imagens/`), o README e a
+licença. Um teste empacota o
 projeto (`npm pack`), instala o pacote numa pasta vazia, sem rede, e roda a
 ajuda e uma busca contra um servidor local.
 

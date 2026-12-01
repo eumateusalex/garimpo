@@ -2,7 +2,7 @@
 
 - **Estado:** aceita, 15/11/2026
 - **Substitui em parte:** [0005](0005-ritmo-por-host.md), na frase "um `Retry-After` maior é respeitado"
-- **Onde mora:** `src/infra/http/cliente.mjs`, `src/infra/http/destino.mjs` e `src/app/motor.mjs`
+- **Onde mora:** `src/infra/http/cliente.mjs`, `src/infra/http/destino.mjs` e `src/app/motor-mapa.mjs`
 
 ## Contexto
 
@@ -28,7 +28,7 @@ esperar, com um código que diz onde parou:
   sem pedir de novo, com o motivo `espera` e a linha de log `http.espera_longa`
   (nível aviso, com `ms` e `codigo: 'espera'`). No site isso vira `fora-do-ar`,
   com o motivo `http-<status>`.
-- **Pausa do mapa** (`motor.mjs`): o bloqueio cuja pausa passa do teto da pausa
+- **Pausa do mapa** (`motor-mapa.mjs`): o bloqueio cuja pausa passa do teto da pausa
   do host (`PAUSA_TETO_MS`, 15 minutos) não se dorme: a busca para na hora com o
   veredito `parcial`, o motivo `mapa-bloqueado` e o aviso `pausa-longa`. O host
   continua pausado o que o servidor pediu, e por isso nenhum pedido sai para ele.
