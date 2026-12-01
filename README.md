@@ -104,7 +104,7 @@ quando, e cada perfil diz quando foi lido.
   qualquer visitante vê e não usa conta, senha nem cookie de ninguém.
 - **Para e continua.** Caiu a conexão, o mapa bloqueou, você apertou Ctrl+C: o
   que foi colhido já está gravado, e o mesmo comando continua de onde parou.
-- **Ritmo educado.** Nos padrões de 25/11/2026, um pedido por vez ao mapa a
+- **Ritmo educado.** Por padrão, um pedido por vez ao mapa a
   cada 2,5 s, ao Instagram a cada 8 s, e no máximo um por vez a cada site (os
   valores de hoje estão em [Como funciona](docs/como-funciona.md#o-ritmo)). No
   bloqueio, ele para em vez de insistir.

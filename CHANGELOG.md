@@ -17,7 +17,7 @@ as versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 - O pedido que demora mais de 200 ms mostra a espera; o rápido não pisca nada.
 - O detalhe abre com um movimento só.
 
-## [1.0.0] - 2026-11-30
+## [1.0.0] - 2026-12-01
 
 A primeira versão.
 

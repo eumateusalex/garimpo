@@ -1,8 +1,7 @@
 name: CI
 
-# 💸 Minuto de Actions é pago e arredondado por job: sem rodada à mão, o
-# rascunho de PR não roda, e o merge de PR não repete na `main` o que o PR já
-# provou (o commit direto na `main` roda).
+# Sem rodada à mão; o rascunho de PR não roda, e o merge de PR não repete na
+# `main` o que o PR já provou (o commit direto na `main` roda).
 on:
   push:
     branches: [main]
