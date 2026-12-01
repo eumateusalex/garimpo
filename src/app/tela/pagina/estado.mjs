@@ -183,6 +183,12 @@ const DATA = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
 /** @param {number | null | undefined} n */
 export const dizerNumero = (n) => (typeof n === 'number' && Number.isFinite(n) ? NUMERO.format(n) : '—')
 
+/**
+ * A cidade com a UF, ou null quando a busca não tem cidade.
+ * @param {{ cidade?: string | null, uf?: string | null }} o
+ */
+export const dizerLugar = (o) => (o.cidade ? `${o.cidade}${o.uf ? `, ${o.uf}` : ''}` : null)
+
 /** @param {string | null | undefined} iso */
 export function dizerData (iso) {
   const ms = typeof iso === 'string' ? Date.parse(iso) : NaN

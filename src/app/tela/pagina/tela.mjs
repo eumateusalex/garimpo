@@ -4,7 +4,7 @@
 import { $, anunciar, depoisDe, el, trocarVista } from './dom.mjs'
 import { criarAcompanhamento } from './anotar.mjs'
 import { criarDetalhe } from './detalhe.mjs'
-import { aplicar, deAnterior, dizerData, dizerFalhaDoPedido, dizerNumero, dizerVeredito, parada, tomDoVeredito } from './estado.mjs'
+import { aplicar, deAnterior, dizerData, dizerFalhaDoPedido, dizerLugar, dizerNumero, dizerVeredito, parada, tomDoVeredito } from './estado.mjs'
 import { criarPainel, daBusca } from './painel.mjs'
 import { criarTabela } from './tabela.mjs'
 import { tela } from './vista.mjs'
@@ -261,7 +261,7 @@ async function carregarAnteriores () {
   $('anteriores-vazio').hidden = tela.anteriores.length > 0
   lista.replaceChildren(...tela.anteriores.map((b) => {
     const botao = el('button', { type: 'button', class: 'anterior', 'aria-current': b.nome === tela.vista.nome ? 'true' : undefined },
-      el('span', { class: 'anterior-lugar' }, b.cidade ? `${b.cidade}${b.uf ? `, ${b.uf}` : ''}` : b.nome),
+      el('span', { class: 'anterior-lugar' }, dizerLugar(b) ?? b.nome),
       el('span', { class: `selo selo-${tomDoVeredito(b.veredito, b.motivo)}` }, dizerVeredito(b.veredito, b.motivo)),
       el('span', { class: 'anterior-meta' }, [b.ramos.join(', '), dizerData(b.quando), b.negocios === null ? null : `${dizerNumero(b.negocios)} negócios`].filter(Boolean).join(' · '))
     )

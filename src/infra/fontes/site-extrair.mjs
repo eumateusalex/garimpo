@@ -6,6 +6,7 @@ import { normalizarArroba } from '../../compartilhado/arroba.mjs'
 import { normalizarTelefone } from '../../compartilhado/telefone.mjs'
 import { semAcento } from '../../compartilhado/texto.mjs'
 import { hostDe, tipoDoHost } from '../../compartilhado/url.mjs'
+import { ORDEM_DA_ORIGEM } from '../../dominio/arroba-do-site.mjs'
 
 /** @typedef {{ arroba: string, origem: 'link' | 'sameAs' | 'texto' }} ArrobaAchado */
 
@@ -31,7 +32,6 @@ const TETO_DO_TEXTO_DE_CONTATO = 40
 const JANELA_DO_TELEFONE = 6
 // Só os primeiros caracteres do texto se varrem atrás de telefone: o resto de uma página gigante é ruído.
 const TETO_DO_TEXTO_DO_TELEFONE = 200000
-const ORDEM_DA_ORIGEM = { link: 0, sameAs: 1, texto: 2 }
 
 /** @param {string} c */
 const ehDigito = (c) => c >= '0' && c <= '9'

@@ -3,7 +3,7 @@
 // o acha). Só o mapa sabe o total de antemão; o site e o perfil dizem quantos já leram, sem
 // inventar porcentagem. Aqui também mora a linha do que a busca faz agora, o tempo, o título
 // da aba e o texto do aviso de fim.
-import { contagens, dizerNumero, dizerVeredito, seloDoPerfil } from './estado.mjs'
+import { contagens, dizerLugar, dizerNumero, dizerVeredito, seloDoPerfil } from './estado.mjs'
 
 /**
  * @typedef {'espera' | 'ativa' | 'feita' | 'parada' | 'desligada' | 'falhou'} Situacao
@@ -153,7 +153,7 @@ export function tituloDaAba (estado, { acabouLonge = false } = {}) {
  */
 export function avisoDoFim (estado) {
   const o = estado.opcoes ?? {}
-  const lugar = o.cidade ? `${o.cidade}${o.uf ? `, ${o.uf}` : ''}` : estado.nome ?? 'A busca'
+  const lugar = dizerLugar(o) ?? estado.nome ?? 'A busca'
   const r = estado.relatorio
   const titulo = r === null ? 'A busca parou' : `Busca ${dizerVeredito(r.veredito, r.motivo).toLowerCase()}`
   const filtro = estado.noFiltro === null ? '' : `, ${dizerNumero(estado.noFiltro.size)} no filtro`
