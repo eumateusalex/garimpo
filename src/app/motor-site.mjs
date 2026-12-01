@@ -14,7 +14,8 @@ import { anexarSites, lerSites } from '../infra/saida.mjs'
 
 const CONCORRENCIA = 6
 
-// O que pode dar certo na próxima tentativa: rede, prazo, espera, servidor fora e recusa.
+// O que pode dar certo na próxima tentativa: rede, prazo, espera, orçamento de novas tentativas
+// esgotado, erro de HTTP, bloqueio, servidor fora (5xx) e recusa passageira (408 e 429).
 const PASSAGEIRO = /^(rede|prazo|espera|orcamento|http|bloqueio|http-(408|429|5\d\d))$/
 
 /**

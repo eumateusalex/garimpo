@@ -143,8 +143,9 @@ function lerArquivoDeRamos (caminho) {
 }
 
 /**
- * Os endereços de teste: um JSON com o endereço do mapa e o intervalo entre pedidos. Só os
- * testes usam; no uso de verdade a variável não existe e vale o endereço e o ritmo padrão.
+ * Os endereços de teste: um JSON com os endereços do mapa e do Instagram e o intervalo entre
+ * pedidos (ritmoMs). Só os testes usam; no uso de verdade a variável não existe e vale o
+ * endereço e o ritmo padrão.
  * @param {string | undefined} bruto
  */
 function enderecosDeTeste (bruto) {
