@@ -1,7 +1,8 @@
 # Linha de comando
 
 Tudo o que o comando `garimpo` aceita. Para começar, veja o [README](../README.md);
-para o que acontece por dentro de cada etapa, [Como funciona](como-funciona.md).
+para o que acontece por dentro de cada etapa, [Como funciona](como-funciona.md);
+para a interface no navegador, [A tela](#a-tela).
 
 ## Buscar
 
@@ -81,6 +82,13 @@ contradiz (`--sem-site` com `--com-site`) é entrada inválida.
 
 Com código 3 ou 4 o que deu para colher já está gravado, e rodar o mesmo comando
 de novo continua de onde parou.
+
+## A tela
+
+`garimpo tela` abre no navegador a interface para montar a busca e acompanhar o
+resultado. As opções (`--porta <N>` e `--nao-abrir`), o que ela faz e a
+segurança estão em [Tela local](tela.md). Opção que a tela não tem ou porta fora
+de 0 a 65535 sai com o código 2; a porta em uso, com o 1.
 
 ## Conferir as fontes
 

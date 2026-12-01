@@ -81,10 +81,10 @@ Toda conversa com fora passa por `src/infra/http/cliente.mjs`. Ele cuida de:
   1 pedido por vez a cada 1 s, com até 6 sites ao mesmo tempo. Ver
   [ADR 0005](adr/0005-ritmo-por-host.md).
 - **Tentativas**: no máximo três por pedido no mapa (duas no site e na página do
-  perfil do Instagram; a consulta de cada post não se repete), contando a primeira, com espera que dobra a partir de 1 s, e um
-  orçamento de 10% de novas tentativas por host depois dos primeiros 10
-  pedidos. Erro de
-  certificado, corpo grande demais e destino recusado não se repetem.
+  perfil do Instagram; a consulta de cada post não se repete), contando a
+  primeira, com espera que dobra a partir de 1 s, e um orçamento de 10% de novas
+  tentativas por host depois dos primeiros 10 pedidos. Erro de certificado, corpo
+  grande demais e destino recusado não se repetem.
 - **Prazo**: 15 s por pedido por padrão, 10 s no site.
 - **Bloqueio** (`classificar.mjs`): 429, 403, página de verificação ou resposta
   casca pausam o host por 1 minuto, com a pausa dobrando a cada bloqueio seguido, até
@@ -185,13 +185,16 @@ src/
 │   ├── motor-instagram.mjs  a etapa do Instagram
 │   ├── motor-opcoes.mjs     a validação das opções e os padrões de ritmo
 │   ├── motor-pastas.mjs     a pasta da execução e a do cache
-│   └── tela/                a tela local: servidor, sessão, busca, anteriores, opções, terminal
+│   └── tela/                a tela local: servidor, sessão, busca, anteriores, anotações, opções, terminal
 │       └── pagina/          a página (HTML, CSS e JavaScript, sem compilação)
 ├── dominio/
 │   ├── consultas.mjs        as consultas de cada ramo e a caixa da área
 │   ├── negocio.mjs          o negócio e a junção de campos com a fonte
+│   ├── arroba-do-site.mjs   o quanto cada @ de um site se parece com o negócio
+│   ├── whatsapp.mjs         o número de WhatsApp do negócio, o mesmo no CSV e na tela
 │   ├── perfil.mjs           o perfil, as médias e a prova
 │   ├── filtro.mjs           o filtro sobre o resultado
+│   ├── contagens.mjs        as contagens da busca, as mesmas no relatório e na tela
 │   └── relatorio.mjs        o relatório e o veredito
 ├── infra/
 │   ├── fontes/              maps, maps-visao, site, site-extrair, html, instagram, instagram-pagina, codigo-do-post

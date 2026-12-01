@@ -74,6 +74,5 @@ da linha de comando) não abre a rede local.
 
 `conferir({ sinal })` devolve `{ fontes, saida }`: o estado e o motivo de cada
 fonte (`fonte` é `mapa`, `instagram` ou `instagram-posts`) e o código de saída do
-comando. Ele só pergunta ao mapa e ao Instagram,
-nunca a um site, e por isso aceita também um `fetch` próprio.
+comando. Ele só pergunta ao mapa e ao Instagram, nunca a um site.
 
