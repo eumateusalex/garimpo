@@ -7,7 +7,7 @@
 import { readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
-import { ErroGarimpo, CODIGOS } from '../compartilhado/erros.mjs'
+import { ErroGarimpo, CODIGOS, invalida } from '../compartilhado/erros.mjs'
 import { hostDe } from '../compartilhado/url.mjs'
 import { filtrar } from '../dominio/filtro.mjs'
 import { conferir } from './conferir.mjs'
@@ -97,9 +97,6 @@ const OPCOES = /** @type {const} */ ({
 function versao () {
   return JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version
 }
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /**
  * A opção da linha de comando de cada chave do filtro, para a mensagem falar a língua de quem digitou.

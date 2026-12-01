@@ -1,6 +1,6 @@
 // O filtro puro: dado um negócio e o que o usuário quer, passa ou não passa. As chaves são as
 // da tabela do filtro da biblioteca, no README; chave desconhecida ou valor torto é entrada inválida, nunca "passa tudo".
-import { ErroGarimpo, CODIGOS } from '../compartilhado/erros.mjs'
+import { invalida } from '../compartilhado/erros.mjs'
 import { semAcento } from '../compartilhado/texto.mjs'
 
 /**
@@ -16,9 +16,6 @@ import { semAcento } from '../compartilhado/texto.mjs'
  * @property {number} [seguidoresMinimos] precisa do perfil lido
  * @property {boolean} [comArroba] tem um @ apontado (pelo mapa, pelo site ou por quem chama)
  */
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /** @param {unknown} v */
 const booleano = (v) => typeof v === 'boolean'

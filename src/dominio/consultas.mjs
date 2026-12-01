@@ -1,7 +1,7 @@
 // As consultas que um ramo faz numa cidade: a base, pelo nome da cidade, e as quatro células
 // da área, só com o ramo, cada uma olhando um quarto da caixa. A caixa vem dos resultados
 // da base, porque o mapa só mostra bem o que está na janela dele.
-import { ErroGarimpo, CODIGOS } from '../compartilhado/erros.mjs'
+import { invalida } from '../compartilhado/erros.mjs'
 import { semelhanca } from '../compartilhado/texto.mjs'
 import { distanciaKm } from './negocio.mjs'
 
@@ -24,9 +24,6 @@ const ESTADO_NO_ENDERECO = / - ([A-Z]{2})(?=,|\s*$)/g
  * @property {string} consulta o texto que vai ao mapa
  * @property {{ lat: number, lng: number, zoom?: number, alcanceM?: number }} visao
  */
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /** @param {unknown} p */
 const ehPonto = (p) => typeof p === 'object' && p !== null &&

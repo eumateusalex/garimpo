@@ -2,7 +2,7 @@
 // ENTRADA_INVALIDA com a frase do que está errado, nunca um pedido gasto à toa.
 import { join } from 'node:path'
 import { normalizarArroba } from '../compartilhado/arroba.mjs'
-import { ErroGarimpo, CODIGOS } from '../compartilhado/erros.mjs'
+import { invalida } from '../compartilhado/erros.mjs'
 import { semAcento } from '../compartilhado/texto.mjs'
 import { hostDe, normalizarUrl } from '../compartilhado/url.mjs'
 import { validarFiltro } from '../dominio/filtro.mjs'
@@ -23,9 +23,6 @@ const CONTROLE_PADRAO = 'instagram'
 // A consulta do mapa que sabidamente devolve lugares: prova que o mapa responde. O motor a faz quando
 // uma consulta volta vazia, e o `conferir` em toda conferência.
 export const CONTROLE_DO_MAPA = Object.freeze({ consulta: 'restaurante em São Paulo, SP', visao: Object.freeze({ lat: -23.55, lng: -46.63, zoom: 14 }) })
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /** @param {unknown} v */
 const texto = (v) => typeof v === 'string' && v.trim() !== ''

@@ -35,3 +35,9 @@ export class ErroGarimpo extends Error {
     this.detalhe = detalhe
   }
 }
+
+/**
+ * O erro de entrada inválida, o mais comum: a mensagem diz o que a pessoa precisa corrigir.
+ * @param {string} mensagem
+ */
+export const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)

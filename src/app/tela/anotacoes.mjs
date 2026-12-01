@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import { ErroGarimpo, CODIGOS } from '../../compartilhado/erros.mjs'
+import { invalida } from '../../compartilhado/erros.mjs'
 import { gravarInteiro } from '../../infra/saida.mjs'
 
 /** A ordem é a da conversa: do primeiro contato ao desfecho. */
@@ -16,9 +16,6 @@ const ARQUIVO = 'anotacoes.json'
 /**
  * @typedef {{ situacao: string | null, nota: string, em: string }} Anotacao
  */
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /** O id que o motor dá ao negócio: texto curto, sem quebra de linha. @param {unknown} id */
 const idValido = (id) => typeof id === 'string' && id.length > 0 && id.length <= 200 && !/[\r\n]/.test(id)

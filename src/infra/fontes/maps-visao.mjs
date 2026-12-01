@@ -4,7 +4,7 @@
 // zoom) e o deslocamento da página. Se a página deixar de trazer o link, a fonte do mapa
 // usa o modelo de reserva abaixo e avisa; se o trecho de visão sumir do modelo, o formato
 // mudou e o pedido não sai.
-import { ErroGarimpo, CODIGOS } from '../../compartilhado/erros.mjs'
+import { ErroGarimpo, CODIGOS, invalida } from '../../compartilhado/erros.mjs'
 
 const ORIGEM_PADRAO = 'https://www.google.com'
 
@@ -60,9 +60,6 @@ export function lerModeloDaPagina (html) {
   }
   return null
 }
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 /**
  * @param {unknown} v

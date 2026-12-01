@@ -2,11 +2,8 @@
 // que a tela oferece, e se recusa o resto: a pasta, os endereços, o ritmo e o que só os
 // testes usam nunca vêm do navegador. O que a forma não diz (a UF que não existe, a chave
 // desconhecida do filtro) quem confere é o motor, que recusa antes do primeiro pedido.
-import { ErroGarimpo, CODIGOS } from '../../compartilhado/erros.mjs'
+import { invalida } from '../../compartilhado/erros.mjs'
 import { semAcento } from '../../compartilhado/texto.mjs'
-
-/** @param {string} mensagem */
-const invalida = (mensagem) => new ErroGarimpo(CODIGOS.ENTRADA_INVALIDA, mensagem)
 
 const TETO_DE_RAMOS = 50
 
