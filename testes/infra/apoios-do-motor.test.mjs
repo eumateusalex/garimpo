@@ -1,6 +1,7 @@
 // O que o motor pede às camadas de baixo: as métricas por host no cliente HTTP (para o
 // relatório), o evento de consulta no diário (para a retomada), os lugares em disco
-// (para a retomada achar o que já leu) e a saída filtrada. Só dado inventado.
+// (para a retomada achar o que já leu), a saída filtrada e a trava que não deixa duas
+// execuções na mesma pasta. Só dado inventado.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, symlink, writeFile } from 'node:fs/promises'

@@ -272,7 +272,7 @@ describe('diário', () => {
     })
   })
 
-  it('só a consulta e a falha entram: o tipo de antes não se grava, e a linha antiga com ele não conclui nada', async () => {
+  it('só a consulta e a falha entram: a linha com tipo lugar, site ou perfil não se grava e não conclui nada', async () => {
     await comPasta(async (pasta) => {
       const antigos = ['lugar', 'site', 'perfil']
       const antiga = (/** @type {string} */ tipo) => JSON.stringify({ t: 'x', execId: 'e', tipo, chave: 'k-1', estado: 'lido' })

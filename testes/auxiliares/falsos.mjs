@@ -1,5 +1,5 @@
-// Relógio, sorteio e fetch falsos para os testes. Não é teste (não termina em
-// .test.mjs): é o que os testes de ritmo, de cliente e de fontes importam.
+// Relógio, sorteio, fetch e erros falsos para os testes. Não é teste (não termina
+// em .test.mjs): é o apoio que os testes importam.
 
 /** Quanto tempo real o relógio falso espera por disco antes de dizer que o código parou. */
 const ESPERA_REAL_MS = 500

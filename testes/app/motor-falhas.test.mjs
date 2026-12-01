@@ -1,5 +1,5 @@
 // A falha de uma etapa do motor (o site, o Instagram) e o rastro que ela deixa. A etapa que falha
-// num negócio não derruba a busca, e agora diz qual negócio e por quê: uma linha `falha` no
+// num negócio não derruba a busca, e diz qual negócio e por quê: uma linha `falha` no
 // diário (a fila morta, com dono: quem roda) e uma linha de log com o id do negócio (a mesma
 // chave em hash do diário) e o código do erro, sem a mensagem, que pode carregar dado. Só dado
 // inventado, sem rede.

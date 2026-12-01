@@ -1,10 +1,10 @@
-// Dois casos que uma busca real achou, cada um reduzido ao mínimo com dado inventado:
-// 1. A cidade homônima de outro estado: a busca "ramo em Cidade, UF" trouxe também negócios
-//    da cidade de mesmo nome noutro estado, a ~400 km, e a caixa derivada se esticou até lá,
-//    levando as células a varrer tudo no meio. No Brasil o nome do município não se repete
+// Dois casos de borda do motor, cada um reduzido ao mínimo com dado inventado:
+// 1. A cidade homônima de outro estado: a busca "ramo em Cidade, UF" pode trazer negócios da
+//    cidade de mesmo nome noutro estado, longe, e a caixa derivada não pode se esticar até lá,
+//    senão as células varrem tudo no meio. No Brasil o nome do município não se repete
 //    dentro do mesmo estado, então o estado do endereço separa os dois.
 // 2. A chave da falha de um lugar no diário é o começo do hash do id; quando esse começo sai só
-//    com algarismos, o diário o toma por telefone e recusa, e a busca inteira caía.
+//    com algarismos, o diário não pode tomá-lo por telefone e recusar, nem a busca cair.
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'

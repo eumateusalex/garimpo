@@ -105,8 +105,8 @@ export function ouvir (base, cookie, parar, { ultimo } = {}) {
 }
 
 /**
- * Uma busca de roteiro: devolve os eventos dados, um por vez, e espera o teste soltar o
- * portão antes do último. Guarda as opções de cada chamada.
+ * Uma busca de roteiro: devolve os eventos dados, um por vez, e espera o teste soltar a
+ * trava antes do último. Guarda as opções de cada chamada.
  * @param {any[]} roteiro
  */
 export function buscaDeRoteiro (roteiro) {
@@ -114,13 +114,13 @@ export function buscaDeRoteiro (roteiro) {
   const chamadas = []
   /** @type {() => void} */
   let soltar = () => {}
-  const portao = new Promise((resolver) => { soltar = () => resolver(undefined) })
+  const trava = new Promise((resolver) => { soltar = () => resolver(undefined) })
   /** @param {any} opcoes */
   async function * garimpar (opcoes) {
     chamadas.push(opcoes)
     for (const [i, evento] of roteiro.entries()) {
       if (i === roteiro.length - 1) {
-        await Promise.race([portao, new Promise((resolver) => opcoes.sinal?.addEventListener('abort', resolver, { once: true }))])
+        await Promise.race([trava, new Promise((resolver) => opcoes.sinal?.addEventListener('abort', resolver, { once: true }))])
       }
       if (opcoes.sinal?.aborted) {
         yield { tipo: 'fim', relatorio: { veredito: 'abortado', motivo: 'cancelado', etapas: {} }, pasta: opcoes.saida, negocios: [] }

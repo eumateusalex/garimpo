@@ -241,8 +241,8 @@ describe('semelhança de nome', () => {
   })
 
   it('é simétrica e fica entre 0 e 1', () => {
-    const a = semelhanca('Salão Beleza Pura', 'beleza pura salao')
-    const b = semelhanca('beleza pura salao', 'Salão Beleza Pura')
+    const a = semelhanca('Salão Exemplo Inventado', 'exemplo inventado salao')
+    const b = semelhanca('exemplo inventado salao', 'Salão Exemplo Inventado')
     assert.equal(a, b)
     assert.ok(a > 0 && a <= 1)
   })

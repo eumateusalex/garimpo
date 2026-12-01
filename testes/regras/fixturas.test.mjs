@@ -155,7 +155,7 @@ function acharDadoDeNegocio (texto) {
 /**
  * Os lugares de uma resposta do mapa, pelo mesmo leitor do garimpo. O que não é resposta
  * do mapa não tem lugar; por isso a varredura conta os lugares que leu, e um leitor que
- * passasse a recusar tudo não deixa a régua verde e muda.
+ * passasse a recusar tudo não deixa o teste verde e mudo.
  * @param {string} texto
  */
 function lugaresDaResposta (texto) {

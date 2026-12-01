@@ -309,7 +309,7 @@ describe('o destino do pedido da fonte do site', () => {
     assert.equal(chamadas.length, 0)
   })
 
-  it('só o pedido da fonte do site é conferido: o mapa e o Instagram seguem como antes', async () => {
+  it('só o pedido da fonte do site é conferido: o do mapa e o do Instagram saem sem conferência de destino', async () => {
     const local = 'http://127.0.0.1:9000/busca'
     const { relogio, chamadas, cliente } = montar({ [local]: { texto: 'mapa' } })
     const r = await relogio.rodar(cliente.pedir(local, { prazoMs: PRAZO }))
