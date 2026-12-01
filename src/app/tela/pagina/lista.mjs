@@ -87,3 +87,15 @@ export function dizerNadaAchado ({ termo, soFiltro, foraDoFiltro }) {
   if (soFiltro && foraDoFiltro > 0) return `Nenhum no filtro casa com “${t}”. Fora dele, ${CONTAR.format(foraDoFiltro)} ${foraDoFiltro === 1 ? 'casa' : 'casam'}.`
   return `Nada na lista casa com “${t}”.`
 }
+
+/**
+ * O que a lista vazia diz: enquanto a busca procura, que os negócios entram ali assim que
+ * aparecem; depois do fim, por que ficou vazia, com o convite a outra busca.
+ * @param {{ rodando: boolean, relatorio: Record<string, any> | null }} estado
+ * @returns {{ texto: string, novaBusca: boolean }}
+ */
+export function dizerListaVazia ({ rodando, relatorio }) {
+  if (rodando && relatorio === null) return { texto: 'Procurando no mapa. Cada negócio entra aqui assim que aparece.', novaBusca: false }
+  if (relatorio?.veredito === 'completo') return { texto: 'A busca terminou sem nenhum negócio. Tente outros ramos ou uma cidade vizinha.', novaBusca: true }
+  return { texto: 'A busca parou antes de achar um negócio.', novaBusca: true }
+}

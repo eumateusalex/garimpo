@@ -1,10 +1,10 @@
 // A página: monta a busca, ouve os eventos dela (uma conexão só, que o navegador reabre
 // sozinho) e abre as buscas anteriores. O estado mora em estado.mjs, o painel em painel.mjs e
 // a tabela em tabela.mjs; aqui fica a ligação entre eles.
-import { $, anunciar, el, trocarVista } from './dom.mjs'
+import { $, anunciar, depoisDe, el, trocarVista } from './dom.mjs'
 import { criarAcompanhamento } from './anotar.mjs'
 import { criarDetalhe } from './detalhe.mjs'
-import { aplicar, deAnterior, dizerData, dizerNumero, dizerVeredito, parada, tomDoVeredito } from './estado.mjs'
+import { aplicar, deAnterior, dizerData, dizerFalhaDoPedido, dizerNumero, dizerVeredito, parada, tomDoVeredito } from './estado.mjs'
 import { criarPainel, daBusca } from './painel.mjs'
 import { criarTabela } from './tabela.mjs'
 import { tela } from './vista.mjs'
@@ -20,6 +20,8 @@ const resumoDe = (/** @type {string | null} */ nome) => tela.anteriores.find((b)
 const painel = criarPainel({ soFiltro: tabela.soFiltro, resumoDe })
 /** Esta página pediu a busca: quando ela começar, o foco vai para o resultado. */
 let pediu = false
+/** O tempo até o sinal de espera: o pedido mais rápido que isso não mostra nenhum. */
+const ESPERA_MS = 200
 
 // ---- o tema ----------------------------------------------------------------------------------
 
@@ -38,15 +40,44 @@ for (const radio of /** @type {NodeListOf<HTMLInputElement>} */ (document.queryS
 
 // ---- a API -----------------------------------------------------------------------------------
 
+/** O pedido à tela que falhou: status null quando ele nem chegou (a tela parou). */
+class FalhaDoPedido extends Error {
+  /** @param {number | null} status @param {string} mensagem */
+  constructor (status, mensagem) {
+    super(mensagem)
+    this.status = status
+  }
+}
+
 /**
  * @param {string} caminho
  * @param {unknown} [corpo] com corpo, o pedido é um POST em JSON
  */
 async function api (caminho, corpo) {
-  const resposta = await fetch(caminho, corpo === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+  let resposta
+  try {
+    resposta = await fetch(caminho, corpo === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) })
+  } catch {
+    throw new FalhaDoPedido(null, '')
+  }
   const dados = await resposta.json().catch(() => ({}))
-  if (!resposta.ok) throw new Error(dados.erro ?? `a tela respondeu ${resposta.status}`)
+  if (!resposta.ok) throw new FalhaDoPedido(resposta.status, String(dados.erro ?? ''))
   return dados
+}
+
+/** @param {unknown} erro */
+const dizerFalha = (erro) => dizerFalhaDoPedido(erro instanceof FalhaDoPedido ? { status: erro.status, mensagem: erro.message } : { status: null, mensagem: '' })
+
+/**
+ * A falha do sistema (a tela que não respondeu, a busca que não abriu), longe do formulário:
+ * aparece em cima do resultado, com a lista vazia ou com o painel.
+ * @param {string | null} texto
+ */
+function falha (texto) {
+  const p = $('falha')
+  p.textContent = texto ?? ''
+  p.hidden = texto === null
+  if (texto !== null) p.scrollIntoView({ block: 'nearest' })
 }
 
 // ---- o formulário ----------------------------------------------------------------------------
@@ -104,16 +135,22 @@ form.addEventListener('submit', async (e) => {
     return erroDoFormulario(lido.erro)
   }
   erroDoFormulario(null)
+  falha(null)
   const botao = /** @type {HTMLButtonElement} */ (form.querySelector('button[type="submit"]'))
   botao.disabled = true
   pediu = true
+  const esperar = depoisDe(ESPERA_MS, () => { if (!tela.aoVivo.rodando) botao.textContent = 'Começando…' })
   try {
     await api('/api/buscas', lido.corpo)
   } catch (erro) {
     pediu = false
-    erroDoFormulario(/** @type {Error} */ (erro).message)
+    // o 400 é o pedido que a tela recusou pelo que foi digitado: fica junto do formulário
+    if (erro instanceof FalhaDoPedido && erro.status === 400) erroDoFormulario(dizerFalha(erro))
+    else falha(dizerFalha(erro))
   } finally {
+    esperar()
     botao.disabled = tela.aoVivo.rodando
+    botao.textContent = tela.aoVivo.rodando ? 'Buscando…' : 'Buscar'
   }
 })
 
@@ -158,6 +195,8 @@ eventos.addEventListener('message', (m) => {
       if (tela.vista === aoVivo) focarDepoisDoFim()
     })
   }
+  // o fim da busca ao vivo devolve o Nova busca à lista vazia, mesmo com outra busca na tela
+  if (mudou.tipo === 'encerrada') tabela.vazio()
   if (tela.vista !== aoVivo) return painel.desenhar()
   if (mudou.tipo === 'negocio' && mudou.id) tabela.linha(mudou.id, mudou.novo === true)
   // no fim o site e o perfil que não foram lidos saem da fila: a tabela se refaz
@@ -201,13 +240,12 @@ $('cancelar').addEventListener('click', async () => {
 $('retomar').addEventListener('click', async () => {
   if (tela.vista.nome === null) return
   pediu = true
+  falha(null)
   try {
     await api(`${daBusca(tela.vista.nome)}/retomar`, {})
   } catch (erro) {
     pediu = false
-    const p = $('painel-erro')
-    p.textContent = /** @type {Error} */ (erro).message
-    p.hidden = false
+    falha(dizerFalha(erro))
   }
 })
 
@@ -227,26 +265,32 @@ async function carregarAnteriores () {
       el('span', { class: `selo selo-${tomDoVeredito(b.veredito, b.motivo)}` }, dizerVeredito(b.veredito, b.motivo)),
       el('span', { class: 'anterior-meta' }, [b.ramos.join(', '), dizerData(b.quando), b.negocios === null ? null : `${dizerNumero(b.negocios)} negócios`].filter(Boolean).join(' · '))
     )
-    botao.addEventListener('click', () => abrirAnterior(b.nome))
+    botao.addEventListener('click', () => abrirAnterior(b.nome, botao))
     return el('li', {}, botao)
   }))
   if (tela.vista !== tela.aoVivo || !tela.aoVivo.rodando) painel.desenhar()
 }
 
-/** @param {string} nome */
-async function abrirAnterior (nome) {
+/**
+ * @param {string} nome
+ * @param {HTMLElement} botao o da lista, que mostra a espera quando a busca demora a abrir
+ */
+async function abrirAnterior (nome, botao) {
   if (nome === tela.aoVivo.nome) {
     if (tela.vista !== tela.aoVivo) trocarVista(() => { tela.vista = tela.aoVivo; redesenhar(); marcarAtual() })
   } else {
     let aberta
+    const esperar = depoisDe(ESPERA_MS, () => botao.setAttribute('aria-busy', 'true'))
     try {
       aberta = await api(daBusca(nome))
     } catch (erro) {
-      const p = $('painel-erro')
-      p.textContent = /** @type {Error} */ (erro).message
-      p.hidden = false
+      falha(dizerFalha(erro))
       return
+    } finally {
+      esperar()
+      botao.removeAttribute('aria-busy')
     }
+    falha(null)
     trocarVista(() => {
       tela.vista = deAnterior(aberta)
       redesenhar()

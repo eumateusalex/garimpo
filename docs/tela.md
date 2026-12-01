@@ -37,7 +37,18 @@ de comando.
   negócios, 8 no filtro."); o título diz há quanto tempo ela roda. Os números
   (negócios, com site, com @, no filtro) contam até o valor novo, e cada negócio
   entra na tabela. Numa busca anterior aberta, a trilha do mapa conta as
-  consultas pelo relatório.
+  consultas pelo relatório. A trilha que parou por bloqueio, formato novo ou
+  falta de resposta diz isso nela mesma, na cor do erro ("Bloqueado · 12 perfis
+  lidos"); se foi o Instagram, o mapa e os sites seguem até o fim e fecham
+  prontos. Enquanto nenhum negócio chegou, a lista diz que a busca procura; se ela
+  acaba vazia, diz por quê e oferece "Nova busca", que leva ao campo dos ramos.
+- **Quando algo falha**: o erro do que foi digitado fica junto do formulário. A
+  falha da própria tela (o pedido que não chegou, a busca anterior que não abriu)
+  aparece em cima do resultado; se a tela parou de responder, ela pede para
+  olhar o terminal onde o `garimpo tela` roda. O erro que parou uma busca diz onde
+  fica o registro dela (`saida/<nome>/log.jsonl`). O pedido que demora mais de
+  200 ms mostra a espera ("Começando…" no botão, "abrindo…" na busca anterior); o
+  rápido não pisca nada.
 - **Longe da tela**: o título da aba acompanha a busca ("Buscando · 12
   negócios") e, se ela acabar com a aba fora de vista, guarda o veredito até você
   voltar. "Avisar no fim" pede ao navegador um aviso do sistema para quando a

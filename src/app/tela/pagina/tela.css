@@ -286,6 +286,9 @@ input[type="radio"], input[type="checkbox"] { accent-color: var(--cor-acao); wid
 .anterior:hover { background: var(--cor-superficie); }
 .anterior[aria-current="true"] { box-shadow: inset 2px 0 0 var(--cor-achado); }
 .anterior-lugar { font-weight: var(--peso-semi); }
+/* a busca que demora a abrir diz que está abrindo; a rápida abre sem sinal nenhum */
+.anterior[aria-busy="true"] { cursor: progress; }
+.anterior[aria-busy="true"] .anterior-meta::after { content: " · abrindo…"; color: var(--cor-texto); }
 .anterior-meta { grid-column: 1 / -1; font-family: var(--fonte-mono); font-size: var(--tam-legenda); color: var(--cor-apagado); }
 .anterior-contagem { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; color: var(--cor-apagado); font-size: var(--tam-legenda); }
 

@@ -15,6 +15,7 @@ import { whatsappDe } from '../../../dominio/whatsapp.mjs'
  * @property {string[]} ordem os ids, na ordem em que chegaram
  * @property {{ feitas: number, total: number }} progresso
  * @property {string[]} avisos
+ * @property {Set<string>} codigos os códigos dos avisos da busca ao vivo, para a trilha que parou dizer isso nela
  * @property {Record<string, any> | null} relatorio
  * @property {Set<string> | null} noFiltro null: a busca não teve filtro
  * @property {string | null} erro
@@ -39,6 +40,7 @@ export function estadoInicial () {
     ordem: [],
     progresso: { feitas: 0, total: 0 },
     avisos: [],
+    codigos: new Set(),
     relatorio: null,
     noFiltro: null,
     erro: null,
@@ -88,6 +90,7 @@ export function aplicar (estado, evento, agora = Date.now()) {
       return { tipo: 'progresso' }
     case 'aviso':
       estado.avisos.push(evento.mensagem)
+      if (typeof evento.codigo === 'string') estado.codigos.add(evento.codigo)
       return { tipo: 'aviso' }
     case 'fim':
       for (const negocio of evento.negocios ?? []) juntar(estado, negocio)
@@ -325,4 +328,31 @@ export function dizerMotivo (motivo) {
   if (MOTIVOS[motivo]) return MOTIVOS[motivo]
   if (motivo.startsWith(CONSULTA_DE_POSTS)) return `a consulta de posts do Instagram parou (${motivo.slice(CONSULTA_DE_POSTS.length)}): os perfis saíram sem curtidas nem comentários`
   return motivo
+}
+
+/** @param {string} texto a frase com a primeira letra maiúscula e o ponto final */
+function frase (texto) {
+  const t = texto.trim()
+  if (t === '') return t
+  return t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.')
+}
+
+/**
+ * O pedido à tela que falhou, dito para gente. Sem status, o pedido nem chegou: o processo da
+ * tela parou, e quem resolve é o terminal onde ele rodava.
+ * @param {{ status: number | null, mensagem: string }} falha
+ */
+export function dizerFalhaDoPedido ({ status, mensagem }) {
+  if (status === null) return 'A tela parou de responder. Veja se o terminal onde o garimpo tela roda continua aberto.'
+  return mensagem.trim() === '' ? `A tela respondeu ${status}.` : frase(mensagem)
+}
+
+/**
+ * O erro do motor que parou a busca, com o caminho do registro dela, onde mora o detalhe.
+ * @param {Estado} estado
+ */
+export function dizerErroDaBusca (estado) {
+  if (estado.erro === null) return null
+  const texto = frase(estado.erro)
+  return estado.nome === null ? texto : `${texto} O registro dela fica em saida/${estado.nome}/log.jsonl.`
 }

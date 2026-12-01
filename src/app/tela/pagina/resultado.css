@@ -2,6 +2,8 @@
    cada negócio. Carrega depois de tela.css. */
 
 .resultado { min-width: 0; padding: var(--esp-5) 0 0 var(--esp-6); outline: none; }
+/* a falha do sistema fica em cima do resultado, com a lista vazia ou com o painel */
+.falha { margin-bottom: var(--esp-4); }
 .vazio { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-4); max-width: 640px; padding: var(--esp-4) 0 var(--esp-2); }
 .vazio .titulo-grande { font-size: var(--tam-titulo-1); letter-spacing: var(--espacejamento-exibicao); line-height: 1.06; text-wrap: balance; }
 .vazio > p:last-child { margin: 0; }
@@ -69,6 +71,10 @@
 .trilha:is([data-situacao="espera"], [data-situacao="desligada"]) .trilha-nome::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
 .trilha[data-situacao="parada"] .trilha-barra i { background: var(--cor-apagado); }
 .trilha[data-situacao="parada"] .trilha-nome::before { background: var(--cor-apagado); }
+/* a trilha que parou por bloqueio ou formato novo diz isso nela, na cor do erro, sem movimento */
+.trilha[data-situacao="falhou"] .trilha-nome::before,
+.trilha[data-situacao="falhou"] .trilha-barra i { background: var(--cor-erro); }
+.trilha[data-situacao="falhou"] .trilha-texto { color: var(--cor-erro); }
 @keyframes correr { to { transform: translateX(340%); } }
 /* entre o celular e a tela larga, a tabela perde o ramo e, na faixa mais estreita, a nota (o
    detalhe tem os dois), para caber sem rolar de lado */
@@ -331,11 +337,9 @@
   box-shadow: var(--sombra-flutuante);
   overflow: hidden;
 }
-.detalhe[open] { display: flex; flex-direction: column; animation: entrar-da-direita var(--dur-base) var(--curva-assentar); }
+/* a entrada do detalhe é do detalhe.mjs, que respeita o movimento reduzido: aqui não há outra */
+.detalhe[open] { display: flex; flex-direction: column; }
 .detalhe::backdrop { background: rgb(13 15 20 / 0.36); }
-@keyframes entrar-da-direita { from { transform: translateX(24px); opacity: 0; } }
-@keyframes subir { from { transform: translateY(32px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .detalhe[open] { animation: none; } }
 .detalhe-topo {
   display: flex;
   align-items: flex-start;
@@ -373,6 +377,5 @@
   .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-2) var(--esp-4); }
   .numeros .no-filtro { grid-column: 1 / -1; padding-right: 0; border-right: 0; border-bottom: 1px solid var(--cor-fio); }
   .detalhe { width: 100vw; height: 92dvh; margin: auto 0 0; border-radius: var(--raio-painel) var(--raio-painel) 0 0; }
-  .detalhe[open] { animation-name: subir; }
   .ficha { grid-template-columns: 112px 1fr; }
 }

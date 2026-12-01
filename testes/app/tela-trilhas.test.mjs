@@ -162,3 +162,68 @@ describe('a aba e o aviso de fim', () => {
     assert.equal(avisoDoFim(estadoInicial()).corpo, 'A busca: 0 negócios.')
   })
 })
+
+describe('a trilha que falhou', () => {
+  /** A busca com um negócio achado e o perfil dele lido. */
+  function comUmLido () {
+    const e = comecada()
+    aplicar(e, { tipo: 'negocio', negocio: A })
+    aplicar(e, { tipo: 'perfil', id: A.id, resultado: { estado: 'lido', arroba: ARROBAS[0], seguidores: 10 } })
+    return e
+  }
+
+  /** @param {string} motivo @param {Record<string, number>} [etapas] */
+  const aberta = (motivo, etapas = {}) => deAnterior({ resumo: { nome: 'pr-curitiba' }, relatorio: { veredito: 'parcial', motivo, etapas }, opcoes: { cidade: 'Curitiba', uf: 'PR' }, negocios: [], noFiltro: null })
+
+  it('ao vivo, o bloqueio do Instagram marca só a trilha do perfil, e as outras seguem', () => {
+    const e = comUmLido()
+    aplicar(e, { tipo: 'progresso', feitas: 1, total: 2 })
+    aplicar(e, { tipo: 'aviso', codigo: 'instagram-bloqueado', mensagem: 'o Instagram bloqueou os pedidos' })
+    assert.deepEqual(resumo(trilhas(e)), ['mapa:ativa:1 de 2 consultas', 'site:espera:Na espera do mapa', 'perfil:falhou:Bloqueado · 1 perfil lido'])
+  })
+
+  it('o aviso que não é de parada não marca trilha nenhuma', () => {
+    const e = comUmLido()
+    aplicar(e, { tipo: 'aviso', codigo: 'bloqueio-do-mapa', mensagem: 'esperando a pausa' })
+    aplicar(e, { tipo: 'aviso', codigo: 'instagram-consulta-posts', mensagem: 'a consulta de posts parou' })
+    aplicar(e, { tipo: 'aviso', mensagem: 'aviso sem código' })
+    assert.ok(trilhas(e).every((t) => t.situacao !== 'falhou'))
+  })
+
+  it('no fim, o Instagram que falhou fica marcado, e o mapa e os sites, que foram até o fim, ficam feitos', () => {
+    const e = comUmLido()
+    aplicar(e, { tipo: 'aviso', codigo: 'instagram-formato-mudou', mensagem: 'a página do Instagram mudou' })
+    aplicar(e, { tipo: 'fim', relatorio: { veredito: 'parcial', motivo: 'instagram-formato-mudou' }, negocios: [] })
+    aplicar(e, { tipo: 'encerrada' })
+    assert.deepEqual(resumo(trilhas(e)), ['mapa:feita:—', 'site:feita:0 sites lidos', 'perfil:falhou:Mudou de formato · 1 perfil lido'])
+  })
+
+  it('o mapa que falhou fica marcado, e as leituras que dependiam dele ficam paradas', () => {
+    const e = comecada()
+    aplicar(e, { tipo: 'progresso', feitas: 2, total: 5 })
+    aplicar(e, { tipo: 'fim', relatorio: { veredito: 'parcial', motivo: 'mapa-bloqueado' }, negocios: [] })
+    aplicar(e, { tipo: 'encerrada' })
+    assert.deepEqual(resumo(trilhas(e)), ['mapa:falhou:Bloqueado · 2 de 5 consultas', 'site:parada:0 sites lidos', 'perfil:parada:0 perfis lidos'])
+  })
+
+  it('a busca anterior aberta mostra a falha pelo motivo do relatório', () => {
+    assert.deepEqual(resumo(trilhas(aberta('mapa-sem-resposta'))), ['mapa:falhou:Sem resposta', 'site:parada:0 sites lidos', 'perfil:parada:0 perfis lidos'])
+    assert.deepEqual(resumo(trilhas(aberta('formato-mudou', { consultas: 3 }))), ['mapa:falhou:Mudou de formato · 3 consultas', 'site:parada:0 sites lidos', 'perfil:parada:0 perfis lidos'])
+    assert.deepEqual(resumo(trilhas(aberta('instagram-bloqueado', { consultas: 3 }))), ['mapa:feita:3 consultas', 'site:feita:0 sites lidos', 'perfil:falhou:Bloqueado · 0 perfis lidos'])
+  })
+
+  it('a busca que foi até o fim com uma consulta ou os posts falhando fica feita; a cancelada, parada', () => {
+    const situacoes = (/** @type {string} */ motivo) => trilhas(aberta(motivo)).map((t) => t.situacao)
+    assert.deepEqual(situacoes('consulta-falhou'), ['feita', 'feita', 'feita'])
+    assert.deepEqual(situacoes('instagram-consulta-posts'), ['feita', 'feita', 'feita'])
+    assert.deepEqual(situacoes('cancelado'), ['parada', 'parada', 'parada'])
+    assert.deepEqual(situacoes('erro'), ['parada', 'parada', 'parada'])
+  })
+
+  it('a leitura desligada não falha, mesmo com o motivo dela', () => {
+    const e = comecada({ instagram: false })
+    aplicar(e, { tipo: 'fim', relatorio: { veredito: 'parcial', motivo: 'instagram-bloqueado' }, negocios: [] })
+    aplicar(e, { tipo: 'encerrada' })
+    assert.equal(trilhas(e)[2].situacao, 'desligada')
+  })
+})

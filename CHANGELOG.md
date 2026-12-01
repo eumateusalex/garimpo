@@ -3,6 +3,20 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e
 as versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não publicado]
+
+### Mudado
+
+- A tela mostra a falha na trilha que parou: o mapa ou o Instagram bloqueado,
+  com página nova ou sem resposta, na cor do erro e com o que já foi lido.
+- A lista vazia diz se a busca ainda procura ou por que acabou sem negócio, e a
+  busca parada oferece "Nova busca".
+- A falha da própria tela (o pedido que não chegou, a busca anterior que não
+  abriu) aparece em cima do resultado, longe do erro do formulário, e o erro que
+  parou uma busca diz onde fica o registro dela.
+- O pedido que demora mais de 200 ms mostra a espera; o rápido não pisca nada.
+- O detalhe abre com um movimento só.
+
 ## [1.0.0] - 2026-11-30
 
 A primeira versão.
@@ -39,4 +53,5 @@ A primeira versão.
 - `garimpo --ajuda` (também `-h` e `--help`) e `garimpo --versao` (também
   `--version`).
 
+[Não publicado]: https://github.com/eumateusalex/garimpo/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/eumateusalex/garimpo/releases/tag/v1.0.0

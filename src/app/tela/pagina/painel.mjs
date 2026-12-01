@@ -2,7 +2,7 @@
 // busca faz agora, os números, os avisos e o relatório. E o que avisa o fim longe da tela: o
 // título da aba e, se a pessoa pediu, o aviso do sistema.
 import { $, anunciar, animar, contar, el } from './dom.mjs'
-import { contagens, dizerData, dizerMotivo, dizerNumero, dizerVeredito } from './estado.mjs'
+import { contagens, dizerData, dizerErroDaBusca, dizerMotivo, dizerNumero, dizerVeredito } from './estado.mjs'
 import { avisoDoFim, dizerAgora, dizerDuracao, duracao, tituloDaAba, trilhas } from './trilhas.mjs'
 import { tela } from './vista.mjs'
 
@@ -120,7 +120,7 @@ export function criarPainel ({ soFiltro, resumoDe }) {
     numeros($('numeros'), pares)
 
     const erro = $('painel-erro')
-    erro.textContent = e.erro ?? ''
+    erro.textContent = dizerErroDaBusca(e) ?? ''
     erro.hidden = e.erro === null
     const avisos = $('avisos')
     if (avisos.childElementCount !== e.avisos.length) avisos.replaceChildren(...e.avisos.map((a) => el('li', {}, a)))

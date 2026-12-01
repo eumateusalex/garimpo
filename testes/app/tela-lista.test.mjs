@@ -4,7 +4,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { ORDENS, casa, dizerNadaAchado, normalizar, ordenar } from '../../src/app/tela/pagina/lista.mjs'
+import { ORDENS, casa, dizerListaVazia, dizerNadaAchado, normalizar, ordenar } from '../../src/app/tela/pagina/lista.mjs'
 import { ARROBAS, DOMINIOS, NOMES, TELEFONES } from '../fixturas/inventados.mjs'
 
 const lista = [
@@ -108,5 +108,25 @@ describe('a mensagem de nada achado', () => {
     assert.equal(dizerNadaAchado({ termo: 'Salao', soFiltro: true, foraDoFiltro: 0 }), 'Nada na lista casa com “Salao”.')
     assert.equal(dizerNadaAchado({ termo: 'Salao', soFiltro: true, foraDoFiltro: 1 }), 'Nenhum no filtro casa com “Salao”. Fora dele, 1 casa.')
     assert.equal(dizerNadaAchado({ termo: 'Salao', soFiltro: true, foraDoFiltro: 1200 }), 'Nenhum no filtro casa com “Salao”. Fora dele, 1.200 casam.')
+  })
+})
+
+describe('a lista vazia', () => {
+  it('com a busca rodando, diz que procura, sem botão', () => {
+    assert.deepEqual(dizerListaVazia({ rodando: true, relatorio: null }), { texto: 'Procurando no mapa. Cada negócio entra aqui assim que aparece.', novaBusca: false })
+  })
+
+  it('a busca completa sem negócio diz isso e oferece uma busca nova', () => {
+    assert.deepEqual(dizerListaVazia({ rodando: false, relatorio: { veredito: 'completo' } }), { texto: 'A busca terminou sem nenhum negócio. Tente outros ramos ou uma cidade vizinha.', novaBusca: true })
+  })
+
+  it('a busca que parou antes, ou sem relatório, diz que parou e também oferece uma busca nova', () => {
+    const esperado = { texto: 'A busca parou antes de achar um negócio.', novaBusca: true }
+    assert.deepEqual(dizerListaVazia({ rodando: false, relatorio: { veredito: 'abortado', motivo: 'cancelado' } }), esperado)
+    assert.deepEqual(dizerListaVazia({ rodando: false, relatorio: null }), esperado)
+  })
+
+  it('o fim que chegou antes do encerramento já diz o resultado', () => {
+    assert.equal(dizerListaVazia({ rodando: true, relatorio: { veredito: 'completo' } }).texto, 'A busca terminou sem nenhum negócio. Tente outros ramos ou uma cidade vizinha.')
   })
 })

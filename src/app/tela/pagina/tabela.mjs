@@ -4,7 +4,7 @@
 // No fim, ou ao trocar a ordem, a lista inteira se refaz.
 import { $, anunciar, animar, copiar, el, selo } from './dom.mjs'
 import { dizerNumero, dizerTelefone, linkDoWhatsapp, parada as estaParada, seloDoPerfil, seloDoSite } from './estado.mjs'
-import { ORDENS, casa, dizerNadaAchado, ordenar } from './lista.mjs'
+import { ORDENS, casa, dizerListaVazia, dizerNadaAchado, ordenar } from './lista.mjs'
 import { seloDaSituacao } from './anotar.mjs'
 import { tela } from './vista.mjs'
 
@@ -93,8 +93,18 @@ export function criarTabela ({ abrirDetalhe, aoMudarFiltro }) {
     let foraDoFiltro = 0
     if (!nada.hidden && soFiltro()) for (const tr of linhaDe.values()) if (tr.hasAttribute('data-fora') && casa(v.negocios.get(tr.dataset.id ?? ''), termo())) foraDoFiltro++
     $('nada-casa-texto').textContent = dizerNadaAchado({ termo: termo(), soFiltro: soFiltro(), foraDoFiltro })
-    $('linhas-vazio').hidden = total > 0
+    vazio()
     return visiveis
+  }
+
+  /** A lista vazia diz por quê; parada, oferece outra busca, se nenhuma roda agora. */
+  function vazio () {
+    const caixa = $('linhas-vazio')
+    caixa.hidden = tela.vista.ordem.length > 0
+    if (caixa.hidden) return
+    const { texto, novaBusca } = dizerListaVazia(tela.vista)
+    $('linhas-vazio-texto').textContent = texto
+    $('linhas-vazio-nova').hidden = !novaBusca || tela.aoVivo.rodando
   }
 
   function aplicarEmTodas () {
@@ -177,6 +187,11 @@ export function criarTabela ({ abrirDetalhe, aoMudarFiltro }) {
     procurar.value = ''
     aplicarEmTodas()
   })
+  $('linhas-vazio-nova').addEventListener('click', () => {
+    const ramos = /** @type {HTMLInputElement} */ (/** @type {HTMLFormElement} */ ($('busca')).elements.namedItem('ramos'))
+    ramos.focus()
+    ramos.select()
+  })
   $('nada-casa-limpar').addEventListener('click', () => {
     procurar.value = ''
     escolha('todos').checked = true
@@ -200,5 +215,5 @@ export function criarTabela ({ abrirDetalhe, aoMudarFiltro }) {
     procurar.select()
   })
 
-  return { linha, todas, zerar, soFiltro }
+  return { linha, todas, zerar, soFiltro, vazio }
 }

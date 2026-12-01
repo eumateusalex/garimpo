@@ -134,3 +134,15 @@ export async function copiar (botao, texto, oQue) {
     delete botao.dataset.original
   }, 1600))
 }
+
+/**
+ * Faz depois de um tempo, se ninguém cancelar antes. O sinal de espera só aparece no pedido que
+ * demora: o rápido termina antes e não pisca nada na tela.
+ * @param {number} ms
+ * @param {() => void} fazer
+ * @returns {() => void} o cancelamento
+ */
+export function depoisDe (ms, fazer) {
+  const id = setTimeout(fazer, ms)
+  return () => clearTimeout(id)
+}

@@ -5,7 +5,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { aplicar, contagens, parada, dizerData, dizerMotivo, dizerNumero, dizerTelefone, dizerVeredito, deAnterior, estadoInicial, linkDoMapaSeguro, linkDoWhatsapp, linkSeguro, podeAnotar, seloDoPerfil, seloDoSite, tomDoVeredito } from '../../src/app/tela/pagina/estado.mjs'
+import { aplicar, contagens, parada, dizerData, dizerErroDaBusca, dizerFalhaDoPedido, dizerMotivo, dizerNumero, dizerTelefone, dizerVeredito, deAnterior, estadoInicial, linkDoMapaSeguro, linkDoWhatsapp, linkSeguro, podeAnotar, seloDoPerfil, seloDoSite, tomDoVeredito } from '../../src/app/tela/pagina/estado.mjs'
 
 const NEGOCIO = { id: 'lugar-inventado-a1', nome: 'Texto inventado 1', ramos: ['padaria'], site: { url: 'https://exemplo-1.invalid', tipo: 'proprio' }, telefone: { e164: '+5511900000001', cru: '(11) 90000-0001' } }
 
@@ -188,5 +188,34 @@ describe('os selos da lista', () => {
     assert.equal(linkDoWhatsapp({ telefone: { e164: null, cru: '0800 000 0000' } }), null)
     assert.equal(linkDoWhatsapp({ telefone: null, siteLido: { whatsapp: [7, null] } }), null)
     assert.equal(linkDoWhatsapp(null), null)
+  })
+})
+
+describe('as falhas ditas na tela', () => {
+  it('o pedido que não chegou diz para olhar o terminal da tela; o que chegou diz a resposta', () => {
+    assert.equal(dizerFalhaDoPedido({ status: null, mensagem: 'Failed to fetch' }), 'A tela parou de responder. Veja se o terminal onde o garimpo tela roda continua aberto.')
+    assert.equal(dizerFalhaDoPedido({ status: 409, mensagem: 'já há uma busca rodando' }), 'Já há uma busca rodando.')
+    assert.equal(dizerFalhaDoPedido({ status: 404, mensagem: 'essa busca não existe.' }), 'Essa busca não existe.')
+    assert.equal(dizerFalhaDoPedido({ status: 500, mensagem: '' }), 'A tela respondeu 500.')
+  })
+
+  it('o erro do motor diz onde fica o registro da busca; sem nome, só a mensagem', () => {
+    const e = estadoInicial()
+    assert.equal(dizerErroDaBusca(e), null)
+    e.erro = 'um erro inesperado parou a busca'
+    assert.equal(dizerErroDaBusca(e), 'Um erro inesperado parou a busca.')
+    e.nome = 'pr-curitiba'
+    assert.equal(dizerErroDaBusca(e), 'Um erro inesperado parou a busca. O registro dela fica em saida/pr-curitiba/log.jsonl.')
+  })
+
+  it('o código de cada aviso fica guardado; o início zera', () => {
+    const e = estadoInicial()
+    aplicar(e, { tipo: 'inicio', nome: 'n', opcoes: {}, retomada: false })
+    aplicar(e, { tipo: 'aviso', codigo: 'instagram-bloqueado', mensagem: 'o Instagram bloqueou os pedidos' })
+    aplicar(e, { tipo: 'aviso', codigo: 'pausa-longa', mensagem: 'pausa' })
+    assert.deepEqual([...e.codigos], ['instagram-bloqueado', 'pausa-longa'])
+    assert.deepEqual(e.avisos, ['o Instagram bloqueou os pedidos', 'pausa'])
+    aplicar(e, { tipo: 'inicio', nome: 'n', opcoes: {}, retomada: false })
+    assert.equal(e.codigos.size, 0)
   })
 })

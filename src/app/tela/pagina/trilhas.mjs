@@ -6,7 +6,7 @@
 import { contagens, dizerNumero, dizerVeredito, seloDoPerfil } from './estado.mjs'
 
 /**
- * @typedef {'espera' | 'ativa' | 'feita' | 'parada' | 'desligada'} Situacao
+ * @typedef {'espera' | 'ativa' | 'feita' | 'parada' | 'desligada' | 'falhou'} Situacao
  * @typedef {{ chave: 'mapa' | 'site' | 'perfil', rotulo: string, situacao: Situacao, texto: string, fracao: number | null }} Trilha
  */
 
@@ -14,21 +14,43 @@ import { contagens, dizerNumero, dizerVeredito, seloDoPerfil } from './estado.mj
 const plural = (n, um, varios) => `${dizerNumero(n)} ${n === 1 ? um : varios}`
 
 /**
- * As três trilhas da busca. A fração existe só no mapa, o único com total conhecido.
+ * O que para uma trilha, pelo motivo do relatório ou pelo código do aviso ao vivo, e a palavra
+ * que ela mostra. O site não tem parada própria: cada site que falha falha sozinho.
+ * @type {Record<string, ['mapa' | 'perfil', string]>}
+ */
+const FALHAS = {
+  'mapa-bloqueado': ['mapa', 'Bloqueado'],
+  'formato-mudou': ['mapa', 'Mudou de formato'],
+  'mapa-sem-resposta': ['mapa', 'Sem resposta'],
+  'instagram-bloqueado': ['perfil', 'Bloqueado'],
+  'instagram-formato-mudou': ['perfil', 'Mudou de formato']
+}
+
+/**
+ * O motivo de uma etapa que não para a busca: a busca vai até o fim, e o motivo só diz o que
+ * faltou nela (os perfis que saíram não lidos, os posts, uma consulta do mapa).
+ * @param {string | null} motivo
+ */
+const motivoDeEtapa = (motivo) => motivo !== null && (motivo.startsWith('instagram-') || motivo === 'consulta-falhou')
+
+/**
+ * As três trilhas da busca. A fração existe só no mapa, o único com total conhecido. A trilha
+ * que parou por bloqueio ou formato novo diz isso nela mesma, além do aviso.
  * @param {import('./estado.mjs').Estado} estado
  * @returns {Trilha[]}
  */
 export function trilhas (estado) {
   const o = estado.opcoes ?? {}
   const { feitas, total } = estado.progresso
-  const completa = estado.relatorio?.veredito === 'completo'
-  const mapaFeito = completa || (total > 0 && feitas >= total)
+  const motivo = estado.relatorio?.motivo ?? null
+  const ateOFim = estado.relatorio?.veredito === 'completo' || motivoDeEtapa(motivo)
+  const mapaFeito = ateOFim || (total > 0 && feitas >= total)
   const c = contagens(estado)
   // a busca aberta de saida/ não tem progresso ao vivo: as consultas vêm do relatório
   const consultasFeitas = Number(estado.relatorio?.etapas?.consultas) || 0
   /** @param {boolean} feita @param {boolean} comecou @returns {Situacao} */
   const situacao = (feita, comecou) => {
-    if (!estado.rodando) return completa ? 'feita' : 'parada'
+    if (!estado.rodando) return ateOFim ? 'feita' : 'parada'
     if (feita) return 'feita'
     return comecou ? 'ativa' : 'espera'
   }
@@ -38,7 +60,8 @@ export function trilhas (estado) {
     const s = situacao(false, lidos > 0 || mapaFeito)
     return { situacao: s, texto: s === 'espera' ? 'Na espera do mapa' : plural(lidos, um, varios) }
   }
-  return [
+  /** @type {Trilha[]} */
+  const todas = [
     {
       chave: 'mapa',
       rotulo: 'Mapa',
@@ -46,11 +69,21 @@ export function trilhas (estado) {
       texto: total > 0
         ? `${dizerNumero(feitas)} de ${plural(total, 'consulta', 'consultas')}`
         : estado.rodando ? 'Começando' : consultasFeitas > 0 ? plural(consultasFeitas, 'consulta', 'consultas') : '—',
-      fracao: completa ? 1 : total > 0 ? Math.min(1, feitas / total) : 0
+      fracao: ateOFim ? 1 : total > 0 ? Math.min(1, feitas / total) : 0
     },
     { chave: 'site', rotulo: 'Sites', fracao: null, ...leitura(o.lerSite !== false, c.sitesLidos, 'site lido', 'sites lidos') },
     { chave: 'perfil', rotulo: 'Instagram', fracao: null, ...leitura(o.instagram !== false, c.perfisLidos, 'perfil lido', 'perfis lidos') }
   ]
+  const codigos = [...estado.codigos, ...(motivo === null ? [] : [motivo])]
+  for (const trilha of todas) {
+    if (trilha.situacao === 'desligada') continue
+    const codigo = codigos.find((c) => FALHAS[c]?.[0] === trilha.chave)
+    if (codigo === undefined) continue
+    const palavra = FALHAS[codigo][1]
+    trilha.situacao = 'falhou'
+    trilha.texto = trilha.texto === '—' ? palavra : `${palavra} · ${trilha.texto}`
+  }
+  return todas
 }
 
 /**

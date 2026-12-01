@@ -104,6 +104,7 @@
     </aside>
 
     <section id="resultado" class="resultado" aria-labelledby="resultado-titulo" tabindex="-1">
+      <p id="falha" class="erro falha" role="alert" hidden></p>
       <div id="vazio" class="vazio">
         <p class="rotulo">Como funciona</p>
         <h2 id="resultado-titulo" class="titulo-grande"><span class="leve">Os negócios de uma cidade,</span> numa lista.</h2>
@@ -172,7 +173,10 @@
             <tbody id="linhas"></tbody>
           </table>
         </div>
-        <p id="linhas-vazio" class="apagado" hidden>Nenhum negócio ainda.</p>
+        <div id="linhas-vazio" class="nada-casa" hidden>
+          <p id="linhas-vazio-texto"></p>
+          <button type="button" id="linhas-vazio-nova" class="botao" hidden>Nova busca</button>
+        </div>
         <div id="nada-casa" class="nada-casa" hidden>
           <p id="nada-casa-texto"></p>
           <button type="button" id="nada-casa-limpar" class="botao">Mostrar todos</button>
