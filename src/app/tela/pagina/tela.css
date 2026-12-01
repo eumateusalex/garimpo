@@ -1,0 +1,302 @@
+/* A tela local do garimpo, como um caderno de campo: chão liso, fio no lugar de cartão, o rótulo
+   em mono e o número em mono tabular. Dois raios (o do controle e o do painel) e uma sombra só, a
+   do detalhe. Toda cor, tipo, raio e movimento vem das variáveis de marca.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* durante a transição de vista a barra da página já existe: o WebKit cai quando ela nasce no meio
+   da troca, com um elemento focado */
+:root:active-view-transition { overflow-y: scroll; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-corpo);
+  line-height: var(--entrelinha-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-underline-offset: 0.2em; }
+code { font-family: var(--fonte-mono); font-size: 0.9em; }
+
+:focus-visible {
+  outline: 2px solid var(--cor-foco);
+  outline-offset: 2px;
+  border-radius: var(--raio-selo);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--esp-4);
+  top: -48px;
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--cor-acao);
+  color: var(--cor-sobre-acao);
+  border-radius: var(--raio-controle);
+  z-index: 10;
+}
+.pular:focus { top: var(--esp-3); }
+
+.apagado { color: var(--cor-apagado); }
+
+/* o rótulo: uma palavra pequena em mono, acima do título */
+.rotulo {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: var(--tam-legenda);
+  color: var(--cor-apagado);
+}
+
+/* o topo e o palco têm a mesma largura; o fio cheio do topo abre a folha */
+.topo, .palco { width: min(1480px, 100% - 64px); margin-inline: auto; }
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-5) 0 var(--esp-4);
+  border-bottom: 1px solid var(--cor-texto);
+}
+.marca { display: inline-flex; border-radius: var(--raio-selo); }
+.logo { height: 28px; width: auto; display: block; }
+.logo .apoio { fill: var(--cor-apoio); }
+.logo .achado { fill: var(--cor-achado); }
+.logo .nome { fill: var(--cor-texto); }
+
+/* o crivo do logo peneira enquanto a busca roda */
+.logo circle { transform-box: fill-box; transform-origin: center; }
+.rodando .logo .apoio { animation: peneirar-apoio var(--dur-peneirar) var(--curva-mola) infinite; }
+.rodando .logo .achado { animation: peneirar-achado var(--dur-peneirar) var(--curva-mola) infinite; }
+.rodando .logo circle:nth-of-type(2) { animation-delay: var(--dur-escalonamento); }
+.rodando .logo circle:nth-of-type(3) { animation-delay: calc(var(--dur-escalonamento) * 2); }
+.rodando .logo circle:nth-of-type(4) { animation-delay: calc(var(--dur-escalonamento) * 4); }
+.rodando .logo circle:nth-of-type(5) { animation-delay: calc(var(--dur-escalonamento) * 5); }
+.rodando .logo circle:nth-of-type(6) { animation-delay: calc(var(--dur-escalonamento) * 7); }
+
+/* o seletor: um trilho e a opção marcada em cima dele. Serve o tema, o "mostrar" da lista e a
+   situação do negócio */
+.temas, .segmento {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--raio-controle);
+}
+.temas { box-shadow: inset 0 0 0 1px var(--cor-fio); }
+.segmento { background: var(--cor-superficie); }
+.temas label, .segmento label { position: relative; display: flex; }
+.temas input, .segmento input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.temas span, .segmento span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 var(--esp-3);
+  font-size: var(--tam-nota);
+  font-weight: var(--peso-medio);
+  color: var(--cor-apagado);
+  border-radius: calc(var(--raio-controle) - 3px);
+  transition: background-color var(--dur-rapida) var(--curva-assentar), color var(--dur-rapida) var(--curva-assentar), box-shadow var(--dur-rapida) var(--curva-assentar);
+}
+.temas label:hover span, .segmento label:hover span { color: var(--cor-texto); }
+.temas input:checked + span { color: var(--cor-sobre-acao); background: var(--cor-acao); }
+.segmento input:checked + span { color: var(--cor-texto); background: var(--cor-cartao); box-shadow: inset 0 0 0 1px var(--cor-borda-controle); }
+.temas input:focus-visible + span, .segmento input:focus-visible + span { outline: 2px solid var(--cor-foco); outline-offset: 1px; }
+
+/* o palco: a busca numa coluna, separada do resultado por um fio */
+.palco {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+  padding: 0 0 var(--esp-8);
+}
+
+.lateral {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: var(--esp-5) var(--esp-5) 0 0;
+  border-right: 1px solid var(--cor-fio);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--tam-titulo-3);
+  font-weight: var(--peso-negrito);
+  line-height: var(--entrelinha-titulo);
+  letter-spacing: var(--espacejamento-titulo);
+}
+/* o título grande é leve, com a parte que importa em negrito */
+.titulo-grande {
+  margin: 0;
+  font-size: var(--tam-titulo-2);
+  font-weight: var(--peso-negrito);
+  line-height: var(--entrelinha-titulo);
+  letter-spacing: var(--espacejamento-titulo);
+}
+.leve { font-weight: var(--peso-leve); color: var(--cor-apagado); }
+.subtitulo {
+  margin: 0 0 var(--esp-3);
+  font-size: var(--tam-corpo-grande);
+  font-weight: var(--peso-negrito);
+  letter-spacing: var(--espacejamento-titulo);
+}
+
+/* o formulário */
+.busca { display: flex; flex-direction: column; gap: var(--esp-4); }
+.busca-cabeca { display: flex; flex-direction: column; gap: var(--esp-2); margin-bottom: var(--esp-1); }
+.linha-dupla { display: grid; grid-template-columns: 1fr 88px; gap: var(--esp-3); }
+.linha-tripla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-3); }
+
+.campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.campo > span { font-size: var(--tam-nota); font-weight: var(--peso-medio); }
+.campo-curto { max-width: 140px; }
+small { font-size: var(--tam-legenda); color: var(--cor-apagado); }
+
+input:not([type="radio"], [type="checkbox"]), select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--esp-2) var(--esp-3);
+  font: inherit;
+  color: var(--cor-texto);
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda-controle);
+  border-radius: var(--raio-controle);
+  transition: border-color var(--dur-rapida) var(--curva-assentar), box-shadow var(--dur-rapida) var(--curva-assentar);
+}
+textarea { display: block; resize: vertical; min-height: 96px; line-height: var(--entrelinha-corpo); }
+input::placeholder, textarea::placeholder { color: var(--cor-apagado); opacity: 1; }
+input:not([type="radio"], [type="checkbox"]):focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 0;
+  border-color: var(--cor-foco);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-acento) 35%, transparent);
+}
+input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--cor-erro); }
+input[type="radio"], input[type="checkbox"] { accent-color: var(--cor-acao); width: 16px; height: 16px; margin: 0; flex: none; }
+
+/* o "mais opções" é um trecho entre dois fios */
+.mais { border-block: 1px solid var(--cor-fio); }
+.mais summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: var(--tam-nota);
+  font-weight: var(--peso-semi);
+  list-style: none;
+  border-radius: var(--raio-controle);
+}
+.mais summary::-webkit-details-marker { display: none; }
+.mais summary::after {
+  content: "";
+  width: 7px; height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  margin-right: 4px; /* o quadrado girado passa da própria caixa: a margem o mantém dentro */
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--dur-base) var(--curva-assentar);
+}
+.mais[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.mais-corpo { display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-1) 0 var(--esp-4); }
+
+.grupo { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); }
+.grupo legend { padding: 0; margin-bottom: var(--esp-2); font-size: var(--tam-nota); font-weight: var(--peso-medio); }
+.grupo label { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 28px; font-size: var(--tam-nota); }
+.grupo-coluna { flex-direction: column; }
+.grupo-coluna label { align-items: flex-start; }
+.grupo-coluna input { margin-top: 2px; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 36px;
+  padding: 0 var(--esp-4);
+  font: inherit;
+  font-size: var(--tam-nota);
+  font-weight: var(--peso-semi);
+  color: var(--cor-texto);
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-fio);
+  border-radius: var(--raio-controle);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva-assentar), border-color var(--dur-rapida) var(--curva-assentar), transform var(--dur-rapida) var(--curva-assentar);
+}
+.botao:hover { background: var(--cor-superficie); border-color: var(--cor-borda-controle); }
+.botao:active { transform: scale(0.98); }
+.botao[disabled] { opacity: 0.5; cursor: progress; }
+.botao-acao {
+  min-height: 48px;
+  font-size: var(--tam-corpo);
+  color: var(--cor-sobre-acao);
+  background: var(--cor-acao);
+  border-color: var(--cor-acao);
+}
+.botao-acao:hover { background: color-mix(in srgb, var(--cor-acao) 84%, var(--cor-cartao)); border-color: transparent; }
+.botao-acao[disabled] { opacity: 1; color: var(--cor-apagado); background: var(--cor-superficie); border-color: var(--cor-fio); }
+
+/* o erro é uma linha com um fio na cor dele em cima, sem caixa */
+.erro {
+  margin: 0;
+  padding: var(--esp-2) 0;
+  color: var(--cor-erro);
+  border-top: 1px solid currentColor;
+  font-size: var(--tam-nota);
+}
+
+.responsavel { margin: 0; font-size: var(--tam-nota); color: var(--cor-apagado); }
+.responsavel strong { color: var(--cor-texto); font-weight: var(--peso-semi); }
+
+/* as buscas anteriores: a de agora ganha um fio verde à esquerda */
+.anteriores { margin-top: var(--esp-6); padding-top: var(--esp-4); border-top: 1px solid var(--cor-texto); }
+.lista-anteriores { list-style: none; margin: 0 calc(var(--esp-2) * -1); padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.anterior {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px var(--esp-3);
+  align-items: baseline;
+  padding: var(--esp-3) var(--esp-2);
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) var(--curva-assentar);
+}
+.anterior:hover { background: var(--cor-superficie); }
+.anterior[aria-current="true"] { box-shadow: inset 2px 0 0 var(--cor-achado); }
+.anterior-lugar { font-weight: var(--peso-semi); }
+.anterior-meta { grid-column: 1 / -1; font-family: var(--fonte-mono); font-size: var(--tam-legenda); color: var(--cor-apagado); }
+.anterior-contagem { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; color: var(--cor-apagado); font-size: var(--tam-legenda); }
+
+@media (max-width: 960px) {
+  .topo, .palco { width: calc(100% - 32px); }
+  .palco { grid-template-columns: 1fr; }
+  .lateral { padding: var(--esp-5) 0; border-right: 0; border-bottom: 1px solid var(--cor-texto); }
+}
+
+@media (max-width: 640px) {
+  .botao, .temas span, .segmento span { min-height: 44px; }
+  .temas span { padding: 0 var(--esp-2); }
+  .grupo label { min-height: 44px; }
+}

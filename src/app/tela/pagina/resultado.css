@@ -1,0 +1,378 @@
+/* O resultado da tela: o estado vazio, o andamento, a tabela, o detalhe e o acompanhamento de
+   cada negócio. Carrega depois de tela.css. */
+
+.resultado { min-width: 0; padding: var(--esp-5) 0 0 var(--esp-6); outline: none; }
+.vazio { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-4); max-width: 640px; padding: var(--esp-4) 0 var(--esp-2); }
+.vazio .titulo-grande { font-size: var(--tam-titulo-1); letter-spacing: var(--espacejamento-exibicao); line-height: 1.06; text-wrap: balance; }
+.vazio > p:last-child { margin: 0; }
+
+/* os três passos são linhas numeradas do caderno, entre fios */
+.passos { align-self: stretch; margin: var(--esp-2) 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--cor-texto); }
+.passos li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--esp-3);
+  padding: var(--esp-4) 0;
+  font-size: var(--tam-corpo);
+  color: var(--cor-apagado);
+  border-bottom: 1px solid var(--cor-fio);
+}
+/* o número do passo, em mono e apagado */
+.passo-numero { padding-top: 2px; font-family: var(--fonte-mono); font-size: var(--tam-nota); color: var(--cor-apagado); }
+.passos strong { color: var(--cor-texto); font-weight: var(--peso-semi); }
+
+.painel { display: flex; flex-direction: column; gap: var(--esp-5); }
+.painel-topo { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--esp-4); flex-wrap: wrap; }
+.painel-topo p { margin: var(--esp-1) 0 0; }
+#painel-meta { font-family: var(--fonte-mono); font-size: var(--tam-nota); }
+.acoes { display: flex; gap: var(--esp-2); flex-wrap: wrap; }
+
+.andamento { display: flex; flex-direction: column; gap: var(--esp-4); }
+.botao[aria-pressed="true"] { color: var(--cor-achado); background: var(--cor-achado-fundo); border-color: currentColor; }
+
+/* as três trilhas correm juntas, em três colunas separadas por fios: só o mapa tem total; o site
+   e o perfil mostram que leem, sem fingir quanto falta (a barra deles é um trecho que corre, não
+   uma porcentagem) */
+.trilhas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--cor-texto); border-bottom: 1px solid var(--cor-fio); }
+.trilha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  /* o texto quebra em vez de sumir em reticências, e a barra fica no pé: as três se alinham */
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "nome texto" "barra barra";
+  align-items: baseline;
+  gap: var(--esp-3);
+  padding: var(--esp-3) var(--esp-4) var(--esp-4);
+  font-size: var(--tam-nota);
+  border-left: 1px solid var(--cor-fio);
+}
+.trilha:first-child { border-left: 0; padding-left: 0; }
+.trilha-nome { grid-area: nome; display: inline-flex; align-items: center; gap: var(--esp-2); font-weight: var(--peso-semi); }
+.trilha-nome::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.trilha-texto { grid-area: texto; justify-self: end; max-width: 100%; color: var(--cor-apagado); font-family: var(--fonte-mono); font-size: var(--tam-legenda); font-variant-numeric: tabular-nums; text-align: right; }
+.trilha-barra { grid-area: barra; position: relative; height: 2px; background: var(--cor-fio); overflow: hidden; }
+.trilha-barra i {
+  position: absolute;
+  inset: 0;
+  background: var(--cor-texto);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-lenta) var(--curva-assentar);
+}
+.trilha-barra:not([role]) i { right: auto; width: 30%; transform: translateX(-100%); }
+.trilha[data-situacao="ativa"] .trilha-barra:not([role]) i { animation: correr calc(var(--dur-peneirar) * 1.4) var(--curva-assentar) infinite; }
+.trilha[data-situacao="feita"] .trilha-barra:not([role]) i { width: 100%; transform: none; }
+.trilha[data-situacao="feita"] .trilha-barra i { background: var(--cor-acento); }
+.trilha[data-situacao="feita"] .trilha-nome::before { background: var(--cor-certo); }
+.trilha[data-situacao="feita"] .trilha-texto { color: var(--cor-texto); }
+.trilha:is([data-situacao="espera"], [data-situacao="desligada"]) { color: var(--cor-apagado); }
+.trilha:is([data-situacao="espera"], [data-situacao="desligada"]) .trilha-nome::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.trilha[data-situacao="parada"] .trilha-barra i { background: var(--cor-apagado); }
+.trilha[data-situacao="parada"] .trilha-nome::before { background: var(--cor-apagado); }
+@keyframes correr { to { transform: translateX(340%); } }
+/* entre o celular e a tela larga, a tabela perde o ramo e, na faixa mais estreita, a nota (o
+   detalhe tem os dois), para caber sem rolar de lado */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .tabela .col-ramo { display: none; }
+}
+@media (min-width: 961px) and (max-width: 1099px) {
+  .tabela .col-nota { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* parada, a barra inteira e fraca diz "lendo" sem parecer uma fração */
+  .trilha[data-situacao="ativa"] .trilha-barra:not([role]) i { animation: none; width: 100%; transform: none; opacity: 0.35; }
+  .agora::before { animation: none; }
+}
+
+/* o que a busca acabou de fazer: uma linha só, que troca a cada acontecimento */
+.agora { margin: 0; font-size: var(--tam-nota); color: var(--cor-apagado); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agora::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 var(--esp-2) 1px 0; border-radius: 50%; background: var(--cor-texto); animation: pulsar var(--dur-peneirar) ease-in-out infinite; }
+.agora[data-fim]::before { animation: none; background: var(--cor-certo); }
+/* durante a busca a linha muda o tempo todo e fica numa linha só, sem pular; no fim ela é o
+   desfecho, que não muda mais, e quebra para ser lida inteira */
+.agora[data-fim] { white-space: normal; padding-left: calc(6px + var(--esp-2)); text-indent: calc(-6px - var(--esp-2)); }
+@keyframes pulsar { 50% { opacity: 0.25; } }
+
+/* os números em mono: o do filtro é o principal (vem primeiro, maior e verde, separado dos outros
+   por um fio), é o que a busca achou; os outros são de apoio */
+.numeros { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; align-items: end; gap: var(--esp-6); margin: 0; }
+.numeros:empty { display: none; }
+.numeros div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--esp-1); padding: var(--esp-2) 0; }
+.numeros dt { font-family: var(--fonte-mono); font-size: var(--tam-legenda); color: var(--cor-apagado); }
+.numeros dd { margin: 0; font-family: var(--fonte-mono); font-size: var(--tam-titulo-3); font-weight: var(--peso-medio); line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: var(--espacejamento-titulo); }
+.numeros .no-filtro { order: -1; padding-right: var(--esp-6); border-right: 1px solid var(--cor-fio); }
+.numeros .no-filtro dt, .numeros .no-filtro dd { color: var(--cor-achado); }
+.numeros .no-filtro dd { font-size: var(--tam-titulo-1); }
+.numeros-relatorio { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.avisos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--esp-2); }
+.avisos:empty { display: none; }
+.avisos li {
+  padding: var(--esp-2) 0;
+  font-size: var(--tam-nota);
+  color: var(--cor-aviso);
+  border-top: 1px solid currentColor;
+}
+
+/* as ferramentas da lista: procurar, mostrar todos ou só os do filtro, e a ordem */
+.ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); }
+.procurar { position: relative; flex: 1 1 260px; display: flex; }
+.procurar input { padding-right: 40px; }
+.procurar kbd {
+  position: absolute;
+  right: var(--esp-3);
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 22px;
+  padding: 0 6px;
+  font-family: var(--fonte-mono);
+  font-size: var(--tam-legenda);
+  line-height: 20px;
+  text-align: center;
+  color: var(--cor-apagado);
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-fio);
+  border-radius: calc(var(--raio-controle) - 6px);
+  pointer-events: none;
+}
+.procurar input:focus + kbd, .procurar input:not(:placeholder-shown) + kbd { display: none; }
+/* no toque não há teclado para o atalho */
+@media (hover: none) { .procurar kbd { display: none; } }
+.segmento b { font-weight: var(--peso-semi); font-variant-numeric: tabular-nums; }
+.segmento .achado { margin: 0; }
+.ordenar { display: inline-flex; align-items: center; gap: var(--esp-2); font-size: var(--tam-nota); color: var(--cor-apagado); }
+.ordenar select { width: auto; }
+.contagem { margin: calc(var(--esp-2) * -1) 0 0; font-size: var(--tam-nota); font-variant-numeric: tabular-nums; }
+.nada-casa { display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-3); padding: var(--esp-5) 0; }
+.nada-casa p { margin: 0; color: var(--cor-apagado); }
+
+/* o telefone se copia com um toque: o próprio número é o botão */
+.copiar {
+  min-height: 32px;
+  margin: -6px -8px;
+  padding: 6px 8px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--raio-selo);
+  cursor: copy;
+  transition: background-color var(--dur-rapida) var(--curva-assentar);
+}
+.copiar:hover { background: color-mix(in srgb, var(--cor-texto) 8%, transparent); }
+.copiar[data-copiado="sim"] { color: var(--cor-certo); font-weight: var(--peso-medio); }
+.copiar[data-copiado="nao"] { color: var(--cor-erro); }
+.com-copiar, .com-conversa { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--esp-2) var(--esp-3); }
+.botao-mini { min-height: 30px; padding: 0 var(--esp-3); font-size: var(--tam-legenda); }
+.botao-mini[data-copiado="sim"] { color: var(--cor-certo); border-color: currentColor; }
+.botao-whatsapp { color: var(--cor-achado); background: none; border-color: currentColor; }
+.botao-whatsapp:hover { background: var(--cor-achado-fundo); border-color: currentColor; }
+/* o atalho da conversa na linha da tabela: um link sublinhado que só abre a conversa, sem
+   mensagem pronta */
+.conversa {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-legenda);
+  font-weight: var(--peso-semi);
+  color: var(--cor-achado);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.conversa::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.dica { margin: calc(var(--esp-2) * -1) 0 0; font-size: var(--tam-nota); color: var(--cor-apagado); }
+
+.tabela-rolagem { overflow-x: auto; }
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--tam-nota); }
+.tabela th {
+  padding: var(--esp-2) var(--esp-3);
+  text-align: left;
+  font-family: var(--fonte-mono);
+  font-size: var(--tam-legenda);
+  font-weight: var(--peso-regular);
+  color: var(--cor-apagado);
+  border-bottom: 1px solid var(--cor-texto);
+  white-space: nowrap;
+}
+.tabela td {
+  padding: var(--esp-3);
+  border-bottom: 1px solid var(--cor-fio);
+  vertical-align: top;
+}
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.tabela th:first-child, .tabela td:first-child { width: 20px; padding-right: 0; }
+/* a tabela vai de fio a fio: a primeira e a última coluna encostam na borda */
+.tabela :is(th, td):first-child, .tabela.sem-filtro :is(th, td):nth-child(2) { padding-left: 0; }
+.tabela :is(th, td):last-child { padding-right: 0; }
+.tabela.sem-filtro :is(th, td):first-child { display: none; }
+.tabela tbody tr { transition: background-color var(--dur-rapida) var(--curva-assentar); }
+.tabela tbody tr:hover { background: var(--cor-superficie); }
+.tabela tbody tr[hidden] { display: none; }
+.negocio-nome {
+  display: block;
+  padding: 0;
+  font: inherit;
+  font-size: var(--tam-corpo);
+  font-weight: var(--peso-semi);
+  text-align: left;
+  color: var(--cor-texto);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.negocio-nome:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.sob { display: block; margin-top: 2px; color: var(--cor-apagado); }
+.tabela .sob { font-family: var(--fonte-mono); font-size: var(--tam-legenda); }
+.sob .situacao { display: flex; width: fit-content; margin: var(--esp-1) 0 2px; }
+.perfil { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+/* o @ quebra nos pontos que a tabela marca (antes do _ e do ponto), nunca no meio de uma parte */
+.arroba { font-size: var(--tam-nota); overflow-wrap: break-word; }
+.tabela .selo { white-space: normal; }
+.tabela tbody tr[data-fora] .negocio-nome { color: var(--cor-apagado); }
+.col-nota, .col-telefone { white-space: nowrap; font-family: var(--fonte-mono); font-size: var(--tam-legenda); font-variant-numeric: tabular-nums; }
+.tabela td.col-nota, .tabela td.col-telefone { font-size: var(--tam-nota); }
+/* a nota é número: alinha à direita */
+.tabela th.col-nota, .tabela td.col-nota { text-align: right; }
+/* a coluna do filtro é o crivo: o ponto cinza é o negócio, o aceso é o achado */
+.achado { display: inline-block; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--cor-apoio); }
+.achado-aceso { background: var(--cor-achado); box-shadow: 0 0 0 4px var(--cor-achado-fundo); }
+
+/* o estado é um ponto e uma palavra, sem caixa em volta */
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--tam-nota);
+  line-height: 20px;
+  white-space: nowrap;
+}
+.selo::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.selo-certo { color: var(--cor-certo); }
+.selo-aviso { color: var(--cor-aviso); }
+.selo-erro { color: var(--cor-erro); }
+.selo-neutro { color: var(--cor-apagado); }
+.selo-neutro::before { background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+.selo-dado { color: var(--cor-apagado); font-family: var(--fonte-mono); font-size: var(--tam-legenda); font-variant-numeric: tabular-nums; }
+.selo-dado::before { display: none; }
+
+/* a situação do negócio na conversa: cada uma tem a sua cor, a mesma na tabela e no detalhe */
+[data-situacao="a-contatar"] { --fundo-da-situacao: var(--cor-superficie); --texto-da-situacao: var(--cor-texto); }
+[data-situacao="contatado"] { --fundo-da-situacao: var(--cor-aviso-fundo); --texto-da-situacao: var(--cor-aviso); }
+[data-situacao="conversando"] { --fundo-da-situacao: var(--cor-achado-fundo); --texto-da-situacao: var(--cor-achado); }
+[data-situacao="fechado"] { --fundo-da-situacao: var(--cor-inverso); --texto-da-situacao: var(--cor-sobre-inverso); }
+[data-situacao="descartado"] { --fundo-da-situacao: transparent; --texto-da-situacao: var(--cor-apagado); }
+.situacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px var(--esp-2) 1px 7px;
+  font-size: var(--tam-legenda);
+  font-weight: var(--peso-semi);
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--texto-da-situacao);
+  background: var(--fundo-da-situacao);
+  border-radius: var(--raio-selo);
+  box-shadow: inset 0 0 0 1px var(--cor-fio);
+}
+.situacao::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.situacao[data-situacao="fechado"]::before { background: var(--cor-acento); }
+
+/* o acompanhamento no detalhe: a situação em pílulas e a nota */
+.acompanhamento { display: flex; flex-direction: column; gap: var(--esp-3); }
+.situacoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin: 0; padding: 0; border: 0; }
+.situacoes legend { margin-bottom: var(--esp-2); padding: 0; font-size: var(--tam-nota); font-weight: var(--peso-medio); }
+.situacoes label { position: relative; display: flex; }
+.situacoes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.situacoes span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--esp-3);
+  font-size: var(--tam-nota);
+  font-weight: var(--peso-medio);
+  color: var(--cor-apagado);
+  background: var(--cor-cartao);
+  border-radius: var(--raio-selo);
+  box-shadow: inset 0 0 0 1px var(--cor-fio);
+  transition: background-color var(--dur-rapida) var(--curva-assentar), color var(--dur-rapida) var(--curva-assentar);
+}
+.situacoes label:hover span { color: var(--cor-texto); }
+.situacoes input:checked + span {
+  color: var(--texto-da-situacao, var(--cor-sobre-acao));
+  background: var(--fundo-da-situacao, var(--cor-acao));
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.situacoes input:focus-visible + span { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+.gravado { min-height: 20px; margin: 0; font-size: var(--tam-nota); color: var(--cor-apagado); }
+.gravado-erro { color: var(--cor-erro); }
+
+.relatorio { padding-top: var(--esp-5); border-top: 1px solid var(--cor-texto); }
+.veredito { margin: 0 0 var(--esp-4); font-size: var(--tam-corpo-grande); }
+.veredito strong { font-weight: var(--peso-semi); }
+
+/* o detalhe: o único painel que flutua, à direita (no celular, sobe por baixo), e a única sombra */
+.detalhe {
+  width: min(540px, calc(100vw - 24px));
+  max-width: 100vw;
+  height: calc(100dvh - 24px);
+  max-height: 100dvh;
+  margin: 12px 12px 12px auto;
+  padding: 0;
+  color: var(--cor-texto);
+  background: var(--cor-cartao);
+  border: 0;
+  border-radius: var(--raio-painel);
+  box-shadow: var(--sombra-flutuante);
+  overflow: hidden;
+}
+.detalhe[open] { display: flex; flex-direction: column; animation: entrar-da-direita var(--dur-base) var(--curva-assentar); }
+.detalhe::backdrop { background: rgb(13 15 20 / 0.36); }
+@keyframes entrar-da-direita { from { transform: translateX(24px); opacity: 0; } }
+@keyframes subir { from { transform: translateY(32px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .detalhe[open] { animation: none; } }
+.detalhe-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-5) var(--esp-5) var(--esp-4);
+  border-bottom: 1px solid var(--cor-fio);
+}
+.detalhe-corpo { overflow-y: auto; padding: var(--esp-2) var(--esp-5) var(--esp-6); }
+.detalhe-corpo h3 { margin: var(--esp-5) 0 var(--esp-3); padding-top: var(--esp-3); font-family: var(--fonte-mono); font-size: var(--tam-legenda); font-weight: var(--peso-regular); color: var(--cor-apagado); border-top: 1px solid var(--cor-texto); }
+/* a primeira seção fica logo abaixo do fio do topo: um fio só */
+.detalhe-corpo h3:first-child { padding-top: 0; border-top: 0; }
+.ficha { display: grid; grid-template-columns: 132px 1fr; gap: var(--esp-2) var(--esp-4); margin: 0; font-size: var(--tam-nota); }
+.ficha dt { padding-top: 2px; font-family: var(--fonte-mono); font-size: var(--tam-legenda); color: var(--cor-apagado); }
+.ficha dd { margin: 0; overflow-wrap: anywhere; }
+.ficha ul { margin: 0; padding: 0; list-style: none; }
+.horario span { display: block; white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .resultado { padding: var(--esp-5) 0 0; }
+  .vazio { padding-top: 0; }
+  .vazio .titulo-grande { font-size: var(--tam-titulo-2); }
+  /* empilhadas, as trilhas trocam o fio do lado pelo de cima */
+  .trilhas { grid-template-columns: 1fr; }
+  .trilha { row-gap: 4px; padding: var(--esp-2) 0; border-left: 0; border-top: 1px solid var(--cor-fio); }
+  .trilha:first-child { border-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .col-ramo, .col-nota, .col-site { display: none; }
+  .procurar { flex-basis: 100%; }
+  .botao-mini, .conversa, .situacoes span { min-height: 44px; }
+  .copiar { min-height: 44px; }
+  .tabela td, .tabela th { padding-left: var(--esp-2); padding-right: var(--esp-2); }
+  .numeros { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-2) var(--esp-4); }
+  .numeros .no-filtro { grid-column: 1 / -1; padding-right: 0; border-right: 0; border-bottom: 1px solid var(--cor-fio); }
+  .detalhe { width: 100vw; height: 92dvh; margin: auto 0 0; border-radius: var(--raio-painel) var(--raio-painel) 0 0; }
+  .detalhe[open] { animation-name: subir; }
+  .ficha { grid-template-columns: 112px 1fr; }
+}

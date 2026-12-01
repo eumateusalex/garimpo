@@ -1,0 +1,199 @@
+/* Gerado por scripts/marca.mjs a partir de marca/tokens.json. Não edite à mão. */
+@font-face {
+  font-family: "Manrope";
+  src: url("fontes/manrope-variavel-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fontes/manrope-variavel-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fontes/geist-mono-variavel-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fontes/geist-mono-variavel-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+  --fonte-texto: Manrope, system-ui, sans-serif;
+  --fonte-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --tam-legenda: 12px;
+  --tam-nota: 13px;
+  --tam-corpo: 15px;
+  --tam-corpo-grande: 17px;
+  --tam-titulo-3: 22px;
+  --tam-titulo-2: 28px;
+  --tam-titulo-1: 40px;
+  --tam-exibicao: 60px;
+  --peso-leve: 300;
+  --peso-regular: 400;
+  --peso-medio: 500;
+  --peso-semi: 600;
+  --peso-negrito: 700;
+  --entrelinha-exibicao: 1.04;
+  --entrelinha-titulo: 1.15;
+  --entrelinha-corpo: 1.5;
+  --espacejamento-exibicao: -0.035em;
+  --espacejamento-titulo: -0.02em;
+  --espacejamento-nome: -0.03em;
+  --espacejamento-rotulo: 0.06em;
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --esp-9: 96px;
+  --raio-selo: 999px;
+  --raio-controle: 12px;
+  --raio-painel: 20px;
+  --raio-folha: 24px;
+  --curva-assentar: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-mola: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.078 30.1%, 1.049 32.5%, 0.994 37.3%, 0.981 40.2%, 0.979 43.4%, 0.996 53.5%, 1.003 61.1%, 1);
+  --curva-sair: cubic-bezier(0.4, 0, 1, 1);
+  --dur-rapida: 120ms;
+  --dur-base: 220ms;
+  --dur-lenta: 360ms;
+  --dur-escalonamento: 40ms;
+  --dur-peneirar: 1200ms;
+}
+
+:root,
+[data-tema="claro"] {
+  color-scheme: light;
+  --cor-fundo: #E8E9EC;
+  --cor-cartao: #FFFFFF;
+  --cor-superficie: #F3F4F6;
+  --cor-elevado: #FFFFFF;
+  --cor-fio: #E3E4E8;
+  --cor-borda-controle: #7D818A;
+  --cor-texto: #15181F;
+  --cor-apagado: #5A5E67;
+  --cor-acao: #15181F;
+  --cor-sobre-acao: #FFFFFF;
+  --cor-foco: #0D7334;
+  --cor-achado: #0D7334;
+  --cor-achado-fundo: #E3F9EA;
+  --cor-acento: #4BE07A;
+  --cor-sobre-acento: #15181F;
+  --cor-inverso: #161920;
+  --cor-sobre-inverso: #EDEEF1;
+  --cor-apagado-inverso: #9DA1AB;
+  --cor-apoio: #B9BCC3;
+  --cor-certo: #0D7334;
+  --cor-certo-fundo: #E3F9EA;
+  --cor-aviso: #A84700;
+  --cor-aviso-fundo: #FFF1E3;
+  --cor-erro: #C0222B;
+  --cor-erro-fundo: #FDECED;
+  --sombra-cartao: 0 1px 2px rgba(21, 24, 31, 0.05), 0 0 0 1px rgba(21, 24, 31, 0.03);
+  --sombra-flutuante: 0 24px 48px -16px rgba(21, 24, 31, 0.22), 0 1px 2px rgba(21, 24, 31, 0.08);
+  --sombra-brilho: 0 0 0 1px rgba(75, 224, 122, 0.45), 0 8px 28px -6px rgba(75, 224, 122, 0.55);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --cor-fundo: #0D0F14;
+    --cor-cartao: #161920;
+    --cor-superficie: #1E222B;
+    --cor-elevado: #1E222B;
+    --cor-fio: #272B35;
+    --cor-borda-controle: #6F7480;
+    --cor-texto: #EDEEF1;
+    --cor-apagado: #9DA1AB;
+    --cor-acao: #EDEEF1;
+    --cor-sobre-acao: #0D0F14;
+    --cor-foco: #4BE07A;
+    --cor-achado: #4BE07A;
+    --cor-achado-fundo: #0E2A18;
+    --cor-acento: #4BE07A;
+    --cor-sobre-acento: #0D0F14;
+    --cor-inverso: #272B35;
+    --cor-sobre-inverso: #EDEEF1;
+    --cor-apagado-inverso: #9DA1AB;
+    --cor-apoio: #3A3F4B;
+    --cor-certo: #4BE07A;
+    --cor-certo-fundo: #0E2A18;
+    --cor-aviso: #F0A04B;
+    --cor-aviso-fundo: #2E1E0B;
+    --cor-erro: #F2676C;
+    --cor-erro-fundo: #3A1517;
+    --sombra-cartao: 0 0 0 1px #272B35;
+    --sombra-flutuante: 0 0 0 1px #272B35, 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+    --sombra-brilho: 0 0 0 1px rgba(75, 224, 122, 0.5), 0 8px 32px -6px rgba(75, 224, 122, 0.35);
+  }
+}
+
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --cor-fundo: #0D0F14;
+  --cor-cartao: #161920;
+  --cor-superficie: #1E222B;
+  --cor-elevado: #1E222B;
+  --cor-fio: #272B35;
+  --cor-borda-controle: #6F7480;
+  --cor-texto: #EDEEF1;
+  --cor-apagado: #9DA1AB;
+  --cor-acao: #EDEEF1;
+  --cor-sobre-acao: #0D0F14;
+  --cor-foco: #4BE07A;
+  --cor-achado: #4BE07A;
+  --cor-achado-fundo: #0E2A18;
+  --cor-acento: #4BE07A;
+  --cor-sobre-acento: #0D0F14;
+  --cor-inverso: #272B35;
+  --cor-sobre-inverso: #EDEEF1;
+  --cor-apagado-inverso: #9DA1AB;
+  --cor-apoio: #3A3F4B;
+  --cor-certo: #4BE07A;
+  --cor-certo-fundo: #0E2A18;
+  --cor-aviso: #F0A04B;
+  --cor-aviso-fundo: #2E1E0B;
+  --cor-erro: #F2676C;
+  --cor-erro-fundo: #3A1517;
+  --sombra-cartao: 0 0 0 1px #272B35;
+  --sombra-flutuante: 0 0 0 1px #272B35, 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+  --sombra-brilho: 0 0 0 1px rgba(75, 224, 122, 0.5), 0 8px 32px -6px rgba(75, 224, 122, 0.35);
+}
+
+/* O crivo peneira: os pontos de apoio descem e voltam em onda, de cima para
+   baixo, e o achado cresce e assenta. Um ciclo dura --dur-peneirar; quem usa
+   escalona os pontos com animation-delay. */
+@keyframes peneirar-apoio {
+  0%, 100% { transform: none; opacity: 1; }
+  18% { transform: translateY(12%) scale(0.8); opacity: 0.5; }
+  42% { transform: none; opacity: 1; }
+}
+@keyframes peneirar-achado {
+  0%, 30%, 100% { transform: none; }
+  48% { transform: scale(1.3); }
+  70% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 0ms;
+    --dur-base: 0ms;
+    --dur-lenta: 0ms;
+    --dur-escalonamento: 0ms;
+    --dur-peneirar: 0ms;
+  }
+}

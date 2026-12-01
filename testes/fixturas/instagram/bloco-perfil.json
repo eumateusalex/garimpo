@@ -1,0 +1,71 @@
+{
+  "require": [
+    [
+      "ScheduledServerJS",
+      "handle",
+      null,
+      [
+        {
+          "__bbox": {
+            "require": [
+              [
+                "RelayPrefetchedStreamCache",
+                "next",
+                [],
+                [
+                  "Texto inventado 1",
+                  {
+                    "__bbox": {
+                      "complete": true,
+                      "result": {
+                        "data": {
+                          "xig_user_by_username": {
+                            "pk": "Texto inventado 2",
+                            "username": "exemplo_padaria",
+                            "is_private": false,
+                            "biography": "Texto inventado 4",
+                            "full_name": "Texto inventado 5",
+                            "is_verified": true,
+                            "bio_links": [
+                              {
+                                "url": "http://help.instagram.com",
+                                "title": ""
+                              },
+                              {
+                                "url": "https://exemplo-1.invalid/trecho-1/trecho-2",
+                                "title": "Texto inventado 6"
+                              },
+                              {
+                                "url": "https://www.exemplo-2.invalid/trecho-3",
+                                "title": "Texto inventado 7"
+                              }
+                            ],
+                            "follower_count": 456657564,
+                            "following_count": 522,
+                            "all_media_count": null,
+                            "id": "Texto inventado 8"
+                          }
+                        },
+                        "extensions": {
+                          "is_final": true
+                        }
+                      },
+                      "sequence_number": 5
+                    }
+                  }
+                ]
+              ]
+            ],
+            "phd2_indexes": "Texto inventado 13"
+          }
+        },
+        {
+          "__bbox": null
+        },
+        {
+          "__bbox": null
+        }
+      ]
+    ]
+  ]
+}

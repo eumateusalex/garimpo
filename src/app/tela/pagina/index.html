@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>garimpo</title>
+  <link rel="icon" href="/marca/icone-pequeno.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/marca/marca.css">
+  <link rel="stylesheet" href="/pagina/tela.css">
+  <link rel="stylesheet" href="/pagina/resultado.css">
+  <script src="/pagina/tema.mjs"></script>
+  <script type="module" src="/pagina/tela.mjs"></script>
+</head>
+<body>
+  <a class="pular" href="#resultado">Pular para o resultado</a>
+  <header class="topo">
+    <a class="marca" href="/" aria-label="garimpo, início"><!--logo--></a>
+    <fieldset class="temas">
+      <legend class="so-leitor">Tema</legend>
+      <label><input type="radio" name="tema" value="sistema" checked><span>Sistema</span></label>
+      <label><input type="radio" name="tema" value="claro"><span>Claro</span></label>
+      <label><input type="radio" name="tema" value="escuro"><span>Escuro</span></label>
+    </fieldset>
+  </header>
+
+  <main class="palco">
+    <aside class="lateral">
+      <form id="busca" class="busca" novalidate>
+        <div class="busca-cabeca">
+          <p class="rotulo">Nesta máquina</p>
+          <h1 class="titulo">Nova busca</h1>
+        </div>
+        <div class="linha-dupla">
+          <label class="campo">
+            <span>Cidade</span>
+            <input name="cidade" required autocomplete="off" spellcheck="false" placeholder="Ex.: Registro">
+          </label>
+          <label class="campo campo-uf">
+            <span>UF</span>
+            <select name="uf" required>
+              <option value="">—</option>
+              <option>AC</option><option>AL</option><option>AM</option><option>AP</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option>
+            </select>
+          </label>
+        </div>
+        <label class="campo">
+          <span>Ramos</span>
+          <input name="ramos" required autocomplete="off" placeholder="padaria, oficina" aria-describedby="ramos-dica">
+          <small id="ramos-dica">Separe por vírgula. Cada ramo é uma consulta ao mapa.</small>
+        </label>
+
+        <details class="mais">
+          <summary>Filtros e opções</summary>
+          <div class="mais-corpo">
+            <fieldset class="grupo">
+              <legend>Site</legend>
+              <label><input type="radio" name="site" value="" checked> Todos</label>
+              <label><input type="radio" name="site" value="sem"> Sem site</label>
+              <label><input type="radio" name="site" value="sem-proprio"> Sem site próprio</label>
+              <label><input type="radio" name="site" value="com"> Com site</label>
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>@ do Instagram</legend>
+              <label><input type="radio" name="arroba" value="" checked> Todos</label>
+              <label><input type="radio" name="arroba" value="com"> Com @</label>
+              <label><input type="radio" name="arroba" value="sem"> Sem @</label>
+            </fieldset>
+            <div class="linha-tripla">
+              <label class="campo"><span>Nota mínima</span><input name="notaMinima" type="number" min="0" max="5" step="0.1" inputmode="decimal"></label>
+              <label class="campo"><span>Avaliações</span><input name="avaliacoesMinimas" type="number" min="0" step="1" inputmode="numeric"></label>
+              <label class="campo"><span>Até km</span><input name="distanciaMaximaKm" type="number" min="0" step="0.5" inputmode="decimal"></label>
+            </div>
+            <label class="campo"><span>Só estes ramos</span><input name="soRamos" autocomplete="off" placeholder="padaria"></label>
+            <label class="campo"><span>Só estas categorias do mapa</span><input name="soCategorias" autocomplete="off" placeholder="Padaria, Confeitaria"></label>
+            <fieldset class="grupo grupo-coluna">
+              <legend>O que ler</legend>
+              <label><input type="checkbox" name="area" checked> A área toda da cidade, não só a consulta pelo nome</label>
+              <label><input type="checkbox" name="lerSite" checked> O site de cada negócio</label>
+              <label><input type="checkbox" name="instagram" checked> O perfil do Instagram que o negócio aponta</label>
+              <label><input type="checkbox" name="lerForaDaArea"> Também os de fora da área da cidade</label>
+              <label><input type="checkbox" name="csv"> Gravar o CSV na pasta</label>
+            </fieldset>
+            <label class="campo campo-curto"><span>Posts por perfil</span><input name="posts" type="number" min="0" max="12" step="1" value="3" inputmode="numeric" aria-describedby="posts-dica"></label>
+            <small id="posts-dica">De 0 a 12. Com 0, o perfil é lido sem as curtidas dos posts.</small>
+          </div>
+        </details>
+
+        <p id="busca-erro" class="erro" role="alert" hidden></p>
+        <button type="submit" class="botao botao-acao" aria-describedby="buscar-dica">Buscar</button>
+        <p id="buscar-dica" class="dica" hidden>Uma busca por vez. Cancele a de agora para começar outra.</p>
+
+        <p class="responsavel">
+          <span><strong>Uso responsável.</strong> O garimpo lê só o que é público, sem login, no ritmo de uma pessoa. Quem roda responde pelo uso: respeite a LGPD e os termos de cada serviço, e não mande mensagem em massa.
+          <a href="https://github.com/eumateusalex/garimpo/blob/main/docs/uso-responsavel.md" target="_blank" rel="noopener noreferrer">Leia o guia</a></span>
+        </p>
+      </form>
+
+      <section class="anteriores" aria-labelledby="anteriores-titulo">
+        <h2 id="anteriores-titulo" class="subtitulo">Buscas anteriores</h2>
+        <p id="anteriores-vazio" class="apagado" hidden>Nenhuma busca ainda nesta pasta.</p>
+        <ul id="anteriores" class="lista-anteriores"></ul>
+      </section>
+    </aside>
+
+    <section id="resultado" class="resultado" aria-labelledby="resultado-titulo" tabindex="-1">
+      <div id="vazio" class="vazio">
+        <p class="rotulo">Como funciona</p>
+        <h2 id="resultado-titulo" class="titulo-grande"><span class="leve">Os negócios de uma cidade,</span> numa lista.</h2>
+        <ol class="passos">
+          <li><span class="passo-numero" aria-hidden="true">01</span><span><strong>O mapa.</strong> Cada ramo vira consultas na cidade e na área em volta dela.</span></li>
+          <li><span class="passo-numero" aria-hidden="true">02</span><span><strong>O site.</strong> De quem tem site próprio saem e-mail, telefone e o @.</span></li>
+          <li><span class="passo-numero" aria-hidden="true">03</span><span><strong>O Instagram.</strong> Do @ apontado saem seguidores, bio, links e o último post; as curtidas, quando o Instagram deixa.</span></li>
+        </ol>
+        <p class="apagado">Tudo fica numa pasta em <code>saida/</code>, nesta máquina. Nada vai para fora.</p>
+      </div>
+
+      <div id="painel" class="painel" hidden>
+        <header class="painel-topo">
+          <div>
+            <h2 id="painel-titulo" class="titulo-grande"></h2>
+            <p id="painel-meta" class="apagado"></p>
+          </div>
+          <div class="acoes">
+            <button type="button" id="avisar" class="botao" aria-pressed="false" hidden>Avisar no fim</button>
+            <button type="button" id="cancelar" class="botao" hidden>Cancelar</button>
+            <button type="button" id="retomar" class="botao" hidden>Retomar</button>
+            <a id="exportar-csv" class="botao" hidden download>CSV</a>
+            <a id="exportar-jsonl" class="botao" hidden download>JSONL</a>
+          </div>
+        </header>
+
+        <div class="andamento">
+          <ol id="trilhas" class="trilhas" aria-label="Andamento da busca"></ol>
+          <p id="agora" class="agora" hidden></p>
+          <dl class="numeros" id="numeros"></dl>
+        </div>
+
+        <p id="painel-erro" class="erro" role="alert" hidden></p>
+        <ul id="avisos" class="avisos" aria-live="polite"></ul>
+
+        <div class="ferramentas">
+          <label class="procurar">
+            <span class="so-leitor">Procurar na lista</span>
+            <input id="procurar" type="search" placeholder="Procurar na lista" autocomplete="off" spellcheck="false" aria-keyshortcuts="/" aria-describedby="procurar-dica">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <span id="procurar-dica" class="so-leitor">Nome, ramo, endereço, @, site ou telefone. Atalho: barra.</span>
+          <fieldset id="mostrar" class="segmento" hidden>
+            <legend class="so-leitor">Mostrar</legend>
+            <label><input type="radio" name="mostrar" value="todos" checked><span>Todos <b id="mostrar-todos"></b></span></label>
+            <label><input type="radio" name="mostrar" value="filtro"><span><i class="achado achado-aceso" aria-hidden="true"></i>No filtro <b id="mostrar-filtro"></b></span></label>
+          </fieldset>
+          <label class="ordenar"><span>Ordem</span><select id="ordem"></select></label>
+        </div>
+        <p id="contagem" class="contagem apagado" hidden></p>
+
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <caption class="so-leitor">Negócios achados</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="so-leitor">No filtro</span></th>
+                <th scope="col" class="col-negocio">Negócio</th>
+                <th scope="col" class="col-ramo">Ramo</th>
+                <th scope="col" class="col-nota">Nota</th>
+                <th scope="col" class="col-telefone">Telefone</th>
+                <th scope="col" class="col-site">Site</th>
+                <th scope="col" class="col-instagram">Instagram</th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+        </div>
+        <p id="linhas-vazio" class="apagado" hidden>Nenhum negócio ainda.</p>
+        <div id="nada-casa" class="nada-casa" hidden>
+          <p id="nada-casa-texto"></p>
+          <button type="button" id="nada-casa-limpar" class="botao">Mostrar todos</button>
+        </div>
+
+        <section id="relatorio" class="relatorio" aria-labelledby="relatorio-titulo" hidden>
+          <h3 id="relatorio-titulo" class="subtitulo">Relatório</h3>
+          <p id="veredito" class="veredito"></p>
+          <dl id="relatorio-numeros" class="numeros numeros-relatorio"></dl>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <p id="anuncio" class="so-leitor" aria-live="polite"></p>
+
+  <dialog id="detalhe" class="detalhe" aria-labelledby="detalhe-titulo">
+    <div class="detalhe-topo">
+      <h2 id="detalhe-titulo" class="titulo"></h2>
+      <button type="button" class="botao botao-fechar" id="detalhe-fechar" aria-label="Fechar">Fechar</button>
+    </div>
+    <div id="detalhe-corpo" class="detalhe-corpo"></div>
+  </dialog>
+</body>
+</html>

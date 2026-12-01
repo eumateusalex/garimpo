@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+.env.*
+!.env*.example
+.DS_Store
+Thumbs.db
+
+# O resultado de uma busca tem nome, telefone e @ de negócio real: nunca no Git.
+saida/

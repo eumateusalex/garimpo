@@ -1,0 +1,58 @@
+{
+  "name": "garimpo",
+  "version": "1.0.0",
+  "description": "Acha os negócios de uma cidade no Google Maps, lê o site de cada um e o perfil do Instagram que o negócio aponta, sem usar a sua conta.",
+  "keywords": [
+    "google-maps",
+    "instagram",
+    "leads",
+    "negocios-locais",
+    "raspagem",
+    "cli",
+    "brasil"
+  ],
+  "homepage": "https://github.com/eumateusalex/garimpo#readme",
+  "bugs": {
+    "url": "https://github.com/eumateusalex/garimpo/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eumateusalex/garimpo.git"
+  },
+  "license": "MIT",
+  "author": "eumateusalex",
+  "type": "module",
+  "bin": {
+    "garimpo": "src/app/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/app/index.mjs"
+  },
+  "files": [
+    "src",
+    "marca",
+    "docs",
+    "!docs/imagens",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"testes/**/*.test.mjs\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=98 --test-coverage-branches=94 --test-coverage-functions=97 \"testes/**/*.test.mjs\"",
+    "lint": "eslint src testes scripts eslint.config.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.pagina.json",
+    "check": "npm run typecheck && npm run lint && npm run test:coverage"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.14.0",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "minimatch": "11.0.3"
+  }
+}
