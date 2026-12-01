@@ -40,9 +40,7 @@ A [arquitetura](docs/arquitetura.md) explica cada parte, e os
 ## O que uma mudança precisa ter
 
 - **Nenhuma dependência de produção.** O pacote roda só com o Node. Ferramenta
-  de desenvolvimento entra em `devDependencies`, com a versão fixa. O
-  `overrides` do `package.json` força a versão corrigida do `minimatch` que o
-  ESLint usa; quando o ESLint passar a depender dela, o `overrides` sai.
+  de desenvolvimento entra em `devDependencies`, com a versão fixa.
 - **Teste junto.** Mudança de comportamento chega com o teste que falharia sem
   ela. Os testes usam o executor do próprio Node (`node:test`) e ficam em
   `testes/`, espelhando as pastas de `src/`.
