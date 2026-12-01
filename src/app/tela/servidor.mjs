@@ -152,11 +152,11 @@ export async function abrirTela ({ garimpar, raiz = process.cwd(), porta = 0, di
 
   /**
    * @param {import('node:http').ServerResponse} res
-   * @param {() => string} comecar
+   * @param {() => string} iniciar
    */
-  function comecar (res, comecar) {
+  function comecar (res, iniciar) {
     try {
-      return json(res, 202, { nome: comecar() })
+      return json(res, 202, { nome: iniciar() })
     } catch (erro) {
       if (erro instanceof BuscaOcupada) return json(res, 409, { erro: erro.message })
       throw erro

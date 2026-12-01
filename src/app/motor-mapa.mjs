@@ -80,14 +80,13 @@ export function criarLeitorDoMapa ({ fonte, lugares, absorver, diario, aviso, pr
         ? fonte.buscarConsulta({ consulta: c.consulta, visao: c.visao, sinal })
         : fonte.buscarConsulta({ consulta: c.consulta, visao: c.visao, caixa: daCelula, sinal, conhecido })
       for await (const e of busca) {
-        if (e.tipo === 'lugar') {
-          if (daCelula === undefined || e.dentroDaCaixa) {
-            const lugar = /** @type {Negocio} */ (e.lugar)
-            if (!lugares.has(lugar.id)) novos.add(lugar.id)
-            lidos.push(await absorver(lugar, { ramo: c.ramo, consulta: c.consulta, centro }))
-          }
-        } else if (e.tipo === 'falha') falhou = true
-        else fim = e
+        if (e.tipo === 'falha') falhou = true
+        else if (e.tipo !== 'lugar') fim = e
+        else if (daCelula === undefined || e.dentroDaCaixa) {
+          const lugar = /** @type {Negocio} */ (e.lugar)
+          if (!lugares.has(lugar.id)) novos.add(lugar.id)
+          lidos.push(await absorver(lugar, { ramo: c.ramo, consulta: c.consulta, centro }))
+        }
       }
     } finally {
       await anexarLugares(pasta, lidos)
