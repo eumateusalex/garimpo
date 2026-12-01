@@ -1,15 +1,23 @@
 {
   "name": "garimpo",
   "version": "1.0.0",
-  "description": "Acha os negócios de uma cidade no Google Maps, lê o site de cada um e o perfil do Instagram que o negócio aponta, sem usar a sua conta.",
+  "description": "Acha os negócios de uma cidade no Google Maps e lê o site e o Instagram de cada um. Sem login, sem crédito por consulta. CLI e biblioteca em Node.",
   "keywords": [
+    "brasil",
+    "cli",
     "google-maps",
     "instagram",
     "leads",
+    "lgpd",
+    "nodejs",
+    "scraper",
+    "javascript",
+    "lead-generation",
     "negocios-locais",
-    "raspagem",
-    "cli",
-    "brasil"
+    "open-source",
+    "prospeccao",
+    "web-scraping",
+    "zero-dependencies"
   ],
   "homepage": "https://github.com/eumateusalex/garimpo#readme",
   "bugs": {
