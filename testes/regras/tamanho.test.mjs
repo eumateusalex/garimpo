@@ -12,13 +12,13 @@ const MAXIMO = 400
 const DE_TEXTO = new Set(['.mjs', '.css', '.html'])
 
 /** @param {string} texto */
-export const linhas = (texto) => texto.replace(/\n$/, '').split('\n').length
+const linhas = (texto) => texto.replace(/\n$/, '').split('\n').length
 
 /**
  * Os arquivos de texto acima do máximo, com o número de linhas.
  * @param {Array<[string, string]>} arquivos [caminho, conteúdo]
  */
-export const acima = (arquivos) => arquivos.filter(([, texto]) => linhas(texto) > MAXIMO).map(([caminho, texto]) => `${caminho}: ${linhas(texto)}`)
+const acima = (arquivos) => arquivos.filter(([, texto]) => linhas(texto) > MAXIMO).map(([caminho, texto]) => `${caminho}: ${linhas(texto)}`)
 
 describe('tamanho dos arquivos de src/', () => {
   it('a regra reprova o arquivo de 401 linhas e aceita o de 400', () => {

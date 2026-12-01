@@ -6,9 +6,9 @@ import assert from 'node:assert/strict'
 import { createServer } from 'node:net'
 
 import { principal, USO } from '../../src/app/cli.mjs'
+import { abrirNavegador } from '../../src/app/tela/terminal.mjs'
 import { comPasta } from '../auxiliares/pasta.mjs'
 import { pedir } from '../auxiliares/tela.mjs'
-import { abrirNavegador } from '../../src/app/tela/terminal.mjs'
 
 /**
  * Roda o `garimpo tela` até o endereço sair no terminal e devolve o que precisa para fechar.

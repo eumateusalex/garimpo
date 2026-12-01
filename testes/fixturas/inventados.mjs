@@ -23,9 +23,6 @@ export const FIXOS = Array.from({ length: 100 }, (_, i) => `(11) 3000-${zeros(i,
 /** Os mesmos números só com dígitos, sem o 55: a forma em que se comparam. */
 export const TELEFONES_DIGITOS = new Set([...TELEFONES, ...FIXOS].map((t) => t.replace(/\D/g, '')))
 
-/** Os mesmos números em E.164. */
-export const TELEFONES_E164 = [...TELEFONES_DIGITOS].map((d) => `+55${d}`)
-
 const PALAVRAS = [
   'padaria', 'salao', 'oficina', 'mercado', 'clinica', 'estudio', 'academia', 'farmacia', 'pizzaria', 'barbearia',
   'floricultura', 'papelaria', 'otica', 'lavanderia', 'confeitaria', 'livraria', 'sorveteria', 'hortifruti',

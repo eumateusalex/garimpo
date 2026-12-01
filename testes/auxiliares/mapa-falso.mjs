@@ -87,7 +87,7 @@ export function responderComoOMapa (url) {
   }
   if (url.pathname === '/search' && url.searchParams.get('tbm') === 'map') {
     const q = url.searchParams.get('q') ?? ''
-    const deslocamento = Number(/!8i(\d+)/.exec(url.searchParams.get('pb') ?? '')?.[1] ?? 0)
+    const deslocamento = deslocamentoDe(url.searchParams.get('pb') ?? '')
     if (q === CONSULTA_DA_CIDADE) return { status: 200, texto: lerFixtura('unico-cidade.txt') }
     return { status: 200, texto: lerFixtura(deslocamento > 0 ? 'alem-do-fim.txt' : 'lista-pequena.txt') }
   }
@@ -136,8 +136,8 @@ export function criarFetchDoMapa (responder = responderComoOMapa) {
 }
 
 /**
- * O mapa falso num servidor de verdade, na porta que o sistema der, para o teste
- * da linha de comando e o da instalação.
+ * O mapa falso num servidor de verdade, na porta que o sistema der, para os testes
+ * que chamam o mapa pela rede (a linha de comando, a instalação, a tela).
  * @param {(url: URL, pedido: PedidoVisto) => RespostaDoMapa} [responder]
  */
 export async function servirOMapa (responder = responderComoOMapa) {
@@ -185,7 +185,7 @@ export function montarComTresLugares (pasta, { centroFalha = false } = {}) {
     const q = url.searchParams.get('q') ?? ''
     if (url.pathname === '/search' && q === CONSULTA_DA_CIDADE && centroFalha) return { status: 500, texto: '' }
     if (url.pathname !== '/search' || q === CONSULTA_DA_CIDADE) return responderComoOMapa(url)
-    const pagina = Number(/!8i(\d+)/.exec(url.searchParams.get('pb') ?? '')?.[1] ?? 0) / 20
+    const pagina = deslocamentoDe(url.searchParams.get('pb') ?? '') / 20
     return { status: 200, texto: paginaDeLista(pagina === 0 ? lugares : [], q) }
   })
   const opcoes = { cidade: CIDADE, uf: UF, ramos: ['padaria'], lerSite: false, instagram: false, area: false, saida: pasta, fetch: mapa.fetch, relogio, sorteio: sorteioFixo(0.5) }

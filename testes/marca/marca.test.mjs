@@ -26,7 +26,7 @@ function luminancia (hex) {
 }
 
 /** @param {string} a @param {string} b */
-export function contraste (a, b) {
+function contraste (a, b) {
   const [claro, escuro] = [luminancia(a), luminancia(b)].sort((x, y) => y - x)
   return (claro + 0.05) / (escuro + 0.05)
 }

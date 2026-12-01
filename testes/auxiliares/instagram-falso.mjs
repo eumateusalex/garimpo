@@ -36,7 +36,7 @@ const APP_ID = '936619743392459'
  * @param {string} usuario
  * @param {PerfilFalso} [perfil]
  */
-export function paginaDoPerfil (usuario, perfil = {}) {
+function paginaDoPerfil (usuario, perfil = {}) {
   const blocoPerfil = lerBloco('bloco-perfil.json')
   const blocoPosts = lerBloco('bloco-posts.json')
   Object.assign(dadosDe(blocoPerfil), { username: usuario, ...perfil.usuario })

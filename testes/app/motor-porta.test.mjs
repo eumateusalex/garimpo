@@ -14,9 +14,8 @@ import { join } from 'node:path'
 import * as porta from '../../src/app/index.mjs'
 import { garimparComEtapas, coletarComEtapas } from '../../src/app/motor.mjs'
 import { comPasta } from '../auxiliares/pasta.mjs'
-import { criarRelogioFalso, sorteioFixo } from '../auxiliares/falsos.mjs'
+import { criarRelogioFalso, sorteioFixo, erroGarimpo } from '../auxiliares/falsos.mjs'
 import { CIDADE, UF, criarFetchDoMapa, servirOMapa } from '../auxiliares/mapa-falso.mjs'
-import { erroGarimpo } from '../auxiliares/falsos.mjs'
 
 /**
  * @param {Record<string, unknown>} extra
