@@ -8,7 +8,7 @@ import { hostDe, normalizarUrl } from '../compartilhado/url.mjs'
 import { validarFiltro } from '../dominio/filtro.mjs'
 import { ENDERECO_DO_INSTAGRAM, POSTS_PADRAO, POSTS_TETO } from '../infra/fontes/instagram.mjs'
 
-export const ESTADOS = Object.freeze([
+const ESTADOS = Object.freeze([
   'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE',
   'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'
 ])
@@ -30,7 +30,7 @@ const texto = (v) => typeof v === 'string' && v.trim() !== ''
 const finito = (v) => typeof v === 'number' && Number.isFinite(v)
 
 /** @param {string} nome */
-export const chaveDoRamo = (nome) => semAcento(nome).toLowerCase().trim()
+const chaveDoRamo = (nome) => semAcento(nome).toLowerCase().trim()
 
 /** @param {string} cidade @param {string} uf */
 const pastaPadrao = (cidade, uf) => `${uf.toLowerCase()}-${semAcento(cidade).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`

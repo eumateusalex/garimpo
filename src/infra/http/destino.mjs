@@ -10,7 +10,7 @@ import { normalizarUrl, ehEnderecoInterno } from '../../compartilhado/url.mjs'
 /** @typedef {'interno' | 'porta' | 'destino-invalido' | 'saltos' | 'nao-resolve'} Recusa */
 /** @typedef {(nome: string) => Promise<string[]>} Resolvedor */
 
-export const MAXIMO_DE_SALTOS = 5
+const MAXIMO_DE_SALTOS = 5
 const REDIRECIONA = new Set([301, 302, 303, 307, 308])
 // a porta padrão do esquema o URL deixa vazia; 80 e 443 escritas à mão também valem
 const PORTAS_DA_WEB = new Set(['', '80', '443'])

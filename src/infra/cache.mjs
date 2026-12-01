@@ -13,7 +13,7 @@ import { CODIGOS, ErroGarimpo } from '../compartilhado/erros.mjs'
 const DIA_MS = 24 * 60 * 60 * 1000
 
 /** Validade padrão de cada tipo, em ms. */
-export const PRAZOS_PADRAO = Object.freeze({ mapa: 3 * DIA_MS, site: 7 * DIA_MS, instagram: 1 * DIA_MS })
+const PRAZOS_PADRAO = Object.freeze({ mapa: 3 * DIA_MS, site: 7 * DIA_MS, instagram: 1 * DIA_MS })
 
 /**
  * @param {object} opcoes

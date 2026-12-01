@@ -83,7 +83,7 @@ function descricaoDaPagina (html) {
  * @param {string | null} descricao
  * @returns {number | null}
  */
-export function postsDaDescricao (descricao) {
+function postsDaDescricao (descricao) {
   const achado = descricao === null ? null : CONTAGEM_DE_POSTS.exec(descricao)
   if (achado === null || achado[2] !== undefined) return null
   return Number(achado[1].replace(/[.,]/g, ''))

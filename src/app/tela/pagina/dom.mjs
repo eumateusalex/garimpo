@@ -28,7 +28,7 @@ export const selo = (selo) => (selo === null ? el('span', { class: 'apagado' }, 
 const reduzido = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
 
 /** O movimento está liberado. */
-export const comMovimento = () => reduzido?.matches !== true
+const comMovimento = () => reduzido?.matches !== true
 
 /**
  * Anima, se o movimento está liberado. A duração vem da variável da marca.

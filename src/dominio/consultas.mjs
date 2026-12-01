@@ -81,7 +81,7 @@ export const dentroDaCaixa = (caixa, ponto) => ponto !== null &&
  * O estado que o endereço diz no fim, ou null quando ele não diz.
  * @param {string} endereco
  */
-export function estadoDoEndereco (endereco) {
+function estadoDoEndereco (endereco) {
   return [...String(endereco ?? '').matchAll(ESTADO_NO_ENDERECO)].at(-1)?.[1] ?? null
 }
 
