@@ -1,10 +1,11 @@
 // O gerador da identidade. Lê marca/tokens.json e marca/desenho.json, as duas
 // fontes únicas, e escreve o que se usa: marca/marca.css (as variáveis do claro e
 // do escuro, as fontes, a escala e o movimento), marca/simbolo.svg, marca/logo.svg,
-// marca/icone.svg e marca/icone-pequeno.svg (o favicon, de 16 e 32 px). Nenhum desses arquivos se edita à mão: muda o token, roda o
-// gerador. O teste em testes/marca/ reprova o arquivo que não bate com o gerador.
+// marca/icone.svg e marca/icone-pequeno.svg (o favicon, de 16 e 32 px). Nenhum
+// desses arquivos se edita à mão: muda o token, roda o gerador. O teste em
+// testes/marca/ reprova o arquivo que não bate com o gerador.
 //
-// Uso: node scripts/marca.mjs            escreve os quatro arquivos
+// Uso: node scripts/marca.mjs            escreve os cinco arquivos
 //      node scripts/marca.mjs --conferir sai 1 se algum estiver desatualizado
 import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -49,7 +50,7 @@ const variaveis = (prefixo, grupo, recuo) => entradas(grupo).map(([nome, valor])
 // básico e o estendido. O navegador baixa só o recorte que a página usa.
 const LATINO = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215'
 const LATINO_ESTENDIDO = 'U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF'
-export const FONTES = [
+const FONTES = [
   { familia: 'Manrope', arquivo: 'manrope-variavel-latin.woff2', pesos: '200 800', recorte: LATINO },
   { familia: 'Manrope', arquivo: 'manrope-variavel-latin-ext.woff2', pesos: '200 800', recorte: LATINO_ESTENDIDO },
   { familia: 'Geist Mono', arquivo: 'geist-mono-variavel-latin.woff2', pesos: '100 900', recorte: LATINO },
@@ -158,13 +159,13 @@ const LINHA_DE_BASE = 22.2
 const INICIO_DO_NOME = 42
 
 /** @param {Tokens} tokens @param {Desenho} desenho */
-export function gerarSimbolo (tokens, desenho) {
+function gerarSimbolo (tokens, desenho) {
   const q = desenho.simbolo.quadro
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${q} ${q}" width="${q}" height="${q}" role="img" aria-label="${desenho.nome.texto}">${estiloDoSvg(tokens, false)}${pontos(desenho.simbolo)}</svg>\n`
 }
 
 /** @param {Tokens} tokens @param {Desenho} desenho */
-export function gerarLogo (tokens, desenho) {
+function gerarLogo (tokens, desenho) {
   const q = desenho.simbolo.quadro
   const largura = Math.ceil(INICIO_DO_NOME + desenho.nome.largura * ESCALA_DO_NOME)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${q}" width="${largura * 2}" height="${q * 2}" role="img" aria-label="${desenho.nome.texto}">${estiloDoSvg(tokens, true)}${pontos(desenho.simbolo)}<path class="nome" transform="translate(${INICIO_DO_NOME} ${LINHA_DE_BASE}) scale(${ESCALA_DO_NOME})" d="${desenho.nome.d}"/></svg>\n`
@@ -191,7 +192,7 @@ const DO_ICONE = ['escuro-950', 'escuro-500', 'verde-400']
  * para 16 e 32 px (o favicon).
  * @param {Tokens} tokens @param {Desenho} desenho @param {'simbolo' | 'simboloPequeno'} [qual]
  */
-export function gerarIcone (tokens, desenho, qual = 'simbolo') {
+function gerarIcone (tokens, desenho, qual = 'simbolo') {
   const simbolo = desenho[qual]
   const q = simbolo.quadro
   const lado = qual === 'simbolo' ? q * 4 : q
